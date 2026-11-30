@@ -45,6 +45,10 @@ p { margin: 0; }
 .nav nav::-webkit-scrollbar { display: none; }
 .nav nav a { font-size: 14px; text-decoration: none; color: var(--ink-2); white-space: nowrap; }
 .nav nav a:hover { color: var(--red); }
+.lang { margin-left: auto; border: 0; background: transparent; font-family: var(--f-latin); font-style: italic; font-size: 16px; letter-spacing: .04em; color: var(--ink-2); cursor: pointer; padding: 0; }
+.nav nav { margin-left: auto; }
+.lang { margin-left: 8px; }
+.lang:hover { color: var(--red); }
 
 /* 首屏 */
 .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; padding-top: 56px; padding-bottom: 20px; min-height: calc(100vh - 64px); }
@@ -125,6 +129,12 @@ p { margin: 0; }
 
 /* 视频墙 */
 .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 26px 20px; }
+.vgrid.works { grid-template-columns: repeat(4, 1fr); gap: 18px 14px; }
+.vgrid.works .vcard.land { grid-column: span 2; }
+.vgrid.works .vcard.land .thumb { aspect-ratio: 16 / 9; }
+.vgrid.works .vcard .thumb img { object-fit: contain; background: #141414; }
+html[lang="en"] .timeline ul li { white-space: normal; }
+#videos .group-head { margin: 40px 0 16px; }
 .vcard { cursor: pointer; }
 .vcard .thumb { position: relative; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #111; }
 .vcard.h .thumb { aspect-ratio: 9 / 16; }
@@ -267,6 +277,8 @@ p { margin: 0; }
   .case-body .video { max-width: 360px; }
   .steps.six { grid-template-columns: repeat(3, 1fr); }
   .vgrid.inline { grid-template-columns: 1fr; }
+  .vgrid.works { grid-template-columns: repeat(2, 1fr); }
+  .vgrid.works .vcard.land { grid-column: span 2; }
   .accounts { grid-template-columns: repeat(2, 1fr); }
   .services { grid-template-columns: 1fr 1fr; }
   .flow { grid-template-columns: repeat(3, 1fr); }
@@ -281,7 +293,8 @@ p { margin: 0; }
   .accounts, .services, .strip.three, .strip.two { grid-template-columns: 1fr; }
   .acc.big { grid-column: auto; flex-direction: column; align-items: stretch; }
   .acc.big .ph { width: 100%; }
-  .vgrid { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
+  .vgrid, .vgrid.works { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
+  .vgrid.works .vcard.land { grid-column: span 2; }
   .flow { grid-template-columns: repeat(2, 1fr); }
   .steps, .steps.six { grid-template-columns: 1fr 1fr; }
   .lb-nav { display: none; }

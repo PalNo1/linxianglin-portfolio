@@ -11,12 +11,20 @@
 
   /* ---------- 弹层：大图与竖屏视频共用 ---------- */
   const lb = $('#lb'), stage = $('#lb-stage'), cap = $('#lb-cap');
-  let list = [], idx = 0, lastFocus = null;
+  let list = [], idx = 0, lastFocus = null, currentEls = null, heroImgs = [];
   function show() {
     const it = list[idx];
     stage.replaceChildren();
+    let caption = it.caption || '';
+    if (currentEls) {
+      const el = currentEls[idx];
+      const img = $('img', el);
+      caption = el.dataset.cap || (img && img.alt) || caption;
+    } else if (heroImgs.length) {
+      caption = heroImgs[idx].alt || caption;
+    }
     const prefix = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
-    cap.textContent = prefix && it.caption ? `${prefix} · ${it.caption}` : (it.caption || prefix);
+    cap.textContent = prefix && caption ? `${prefix} · ${caption}` : (caption || prefix);
     $('#lb-prev').hidden = $('#lb-next').hidden = list.length < 2;
     if (it.video) {
       const v = document.createElement('video');
@@ -24,7 +32,7 @@
       stage.append(v);
     } else {
       const im = new Image();
-      im.src = it.src; im.alt = it.caption || '';
+      im.src = it.src; im.alt = caption;
       stage.append(im);
     }
   }
@@ -62,14 +70,21 @@
     const g = el.dataset.lb;
     (groups[g] = groups[g] || []).push(el);
   });
+  function liveItems(els) {
+    return els.map((el) => {
+      const img = $('img', el);
+      const caption = el.dataset.cap || (img && img.alt) || '';
+      return el.dataset.video
+        ? { video: el.dataset.video, poster: img && img.currentSrc, caption }
+        : { src: el.dataset.full || (img && img.src), caption };
+    });
+  }
   Object.values(groups).forEach((els) => {
-    const items = els.map((el) => el.dataset.video
-      ? { video: el.dataset.video, poster: $('img', el) && $('img', el).src, caption: el.dataset.cap }
-      : { src: el.dataset.full || $('img', el).src, caption: el.dataset.cap || $('img', el).alt });
     els.forEach((el, i) => {
       el.tabIndex = 0; el.setAttribute('role', 'button');
-      el.addEventListener('click', () => openLB(items, i));
-      el.addEventListener('keydown', (e) => { if (e.key === 'Enter') openLB(items, i); });
+      const open = () => { currentEls = els; openLB(liveItems(els), i); };
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(); });
     });
   });
 
@@ -81,9 +96,11 @@
   }));
 
   /* ---------- 首屏轮播 ---------- */
+  let syncHeroCap = () => {};
   const hs = $('.hero-slider');
   if (hs) {
     const imgs = $$('.hs-img', hs), dots = $$('.hs-dots button', hs), capEl = $('.hs-cap', hs);
+    heroImgs = imgs;
     let hi = 0, timer = null, capTimer = null;
     const go = (n) => {
       const ni = (n + imgs.length) % imgs.length;
@@ -94,6 +111,7 @@
       clearTimeout(capTimer); capEl.classList.add('fading');
       capTimer = setTimeout(() => { capEl.textContent = imgs[hi].alt; capEl.classList.remove('fading'); }, 220);
     };
+    syncHeroCap = () => { capEl.textContent = imgs[hi].alt; capEl.classList.remove('fading'); };
     const start = () => { clearInterval(timer); timer = setInterval(() => go(hi + 1), 4500); };
     const stop = () => clearInterval(timer);
     $('.hs-prev', hs).addEventListener('click', (e) => { e.stopPropagation(); go(hi - 1); start(); });
@@ -111,6 +129,8 @@
     }, { passive: true });
     st.addEventListener('click', () => {
       if (swiped) { swiped = false; return; }
+      currentEls = null;
+      heroImgs = imgs;
       openLB(imgs.map((im) => ({ src: im.src, caption: im.alt })), hi);
     });
     start();
@@ -138,4 +158,72 @@
       el.classList.add('rev'); io.observe(el);
     });
   }
+
+  /* ---------- 中英切换 ---------- */
+  const dict = window.I18N || {};
+  const textOrig = new WeakMap();
+  const attrOrig = new WeakMap();
+  const titleZh = document.title;
+  const swap = (src, en) => {
+    const key = (src || '').trim();
+    if (!key) return src;
+    const value = en && dict[key] ? dict[key] : key;
+    return src.replace(key, value);
+  };
+  function applyLang(lang) {
+    const en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = n.parentElement;
+        if (!p || p.closest('#lang, .logo, script, style')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!textOrig.has(node)) textOrig.set(node, node.nodeValue);
+      node.nodeValue = swap(textOrig.get(node), en);
+    }
+    $$('[alt], [aria-label], [data-cap]').forEach((el) => {
+      if (el.id === 'lang') return;
+      ['alt', 'aria-label', 'data-cap'].forEach((name) => {
+        if (!el.hasAttribute(name)) return;
+        let bag = attrOrig.get(el);
+        if (!bag) { bag = {}; attrOrig.set(el, bag); }
+        if (!(name in bag)) bag[name] = el.getAttribute(name);
+        el.setAttribute(name, swap(bag[name], en));
+      });
+    });
+    $$('meta[name="description"], meta[property="og:title"], meta[property="og:description"]').forEach((el) => {
+      let bag = attrOrig.get(el);
+      if (!bag) { bag = {}; attrOrig.set(el, bag); }
+      if (!('content' in bag)) bag.content = el.getAttribute('content');
+      el.setAttribute('content', swap(bag.content, en));
+    });
+    document.title = swap(titleZh, en);
+    const btn = $('#lang');
+    btn.textContent = en ? '中文' : 'EN';
+    btn.setAttribute('aria-label', en ? '切换到中文' : 'Switch to English');
+    try { localStorage.setItem('lx-lang', en ? 'en' : 'zh'); } catch (err) { /* private mode */ }
+    syncHeroCap();
+    if (!lb.hidden) {
+      const it = list[idx];
+      let caption = (it && it.caption) || '';
+      if (currentEls) {
+        const el = currentEls[idx];
+        const img = $('img', el);
+        caption = el.dataset.cap || (img && img.alt) || caption;
+      } else if (heroImgs.length) caption = heroImgs[idx].alt || caption;
+      const prefix = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
+      cap.textContent = prefix && caption ? `${prefix} · ${caption}` : (caption || prefix);
+    }
+  }
+  const queryLang = new URLSearchParams(location.search).get('lang');
+  let saved = null;
+  try { saved = localStorage.getItem('lx-lang'); } catch (err) { /* private mode */ }
+  const startLang = queryLang === 'en' || queryLang === 'zh' ? queryLang : (saved === 'en' ? 'en' : 'zh');
+  if (startLang === 'en') applyLang('en');
+  $('#lang').addEventListener('click', () => applyLang(document.documentElement.lang === 'en' ? 'zh' : 'en'));
 })();
