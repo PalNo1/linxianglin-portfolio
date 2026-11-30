@@ -139,8 +139,10 @@ p { margin: 0; }
 .vcard:hover .pi { opacity: 1; }
 .vcard h4 { margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 1.45; }
 .vgrid.inline { grid-template-columns: repeat(3, 1fr); gap: 22px 28px; }
-.vgrid.inline .vcard { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; }
-.vgrid.inline .vcard h4 { margin-top: 0; }
+.vgrid.inline .vcard { display: grid; grid-template-columns: 132px 1fr; grid-template-rows: auto auto; column-gap: 16px; row-gap: 2px; align-items: center; }
+.vgrid.inline .thumb { grid-row: 1 / span 2; }
+.vgrid.inline .vcard h4 { margin-top: 0; align-self: end; }
+.vgrid.inline .vcard p { align-self: start; }
 .vgrid.inline .badge { font-size: 18px; left: 10px; bottom: 10px; }
 .vgrid.inline .pi { width: 40px; height: 40px; }
 .vgrid.inline .pi::before { left: 15px; top: 12px; border-width: 7px 0 7px 11px; }
