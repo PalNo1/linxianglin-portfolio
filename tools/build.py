@@ -115,7 +115,7 @@ def case(num, code, typ, title, small, meta, paras, extra="", facts=None):
   </article>'''
 
 
-TOOLS_AI = "Seedance · Flux · Midjourney · 即梦 · 剪映"
+TOOLS_AI = "Seedance · Flux · Midjourney · 剪映"
 
 aigc_cases = "".join([
     case("01", "B4", "AIGC · 品牌定制商单 · 抖音 @铠甲勇士", "红米手机 × 铠甲勇士", "AI 商单 · 613w 播放 · 21.2w 点赞",
@@ -179,7 +179,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 </head>
 <body>
 
@@ -236,7 +236,7 @@ PAGE = f'''<!doctype html>
     <div class="wrap"><div class="sec-head">
       <p class="kicker">AIGC Works</p>
       <h2>AI 短片 · 短剧 · 漫剧</h2>
-      <p class="sec-sub">在奥飞和网易期间用 AI 做的 IP 内容与品牌商单，AI 广告和剧情片累计曝光 4500W+，带来直接广告收益 40W+。以下作品从选题、脚本、分镜到生成与剪辑均由我独立完成。</p>
+      <p class="sec-sub">在奥飞和网易期间用 AI 做的 IP 内容与品牌商单，AI 广告和剧情片累计曝光 4500W+，<br>带来直接广告收益 40W+。以下作品从选题、脚本、分镜到生成与剪辑均由我独立完成。</p>
     </div></div>
     {aigc_cases}
     <div class="wrap">
@@ -263,7 +263,7 @@ PAGE = f'''<!doctype html>
   <p class="fine">常规档期：单条短视频 3–5 个工作日；AI 短片 7–10 个工作日；系列化项目按周迭代。</p>
   <div class="toolrows">
     <div><span>AI 生成分镜画面</span><ul class="chips"><li>Seedance</li><li>Flux</li><li>Midjourney</li></ul></div>
-    <div><span>AI 生图 / 设计</span><ul class="chips"><li>DALL·E 3</li><li>Stable Diffusion</li><li>即梦</li><li>可灵</li><li>通义万相</li></ul></div>
+    <div><span>AI 生图 / 设计</span><ul class="chips"><li>DALL·E 3</li><li>Stable Diffusion</li><li>可灵</li><li>通义万相</li></ul></div>
     <div><span>选题 / 方案提效</span><ul class="chips"><li>WorkBuddy</li><li>千问办公</li><li>Cursor</li><li>GPT</li><li>DeepSeek</li><li>Codex</li></ul></div>
     <div><span>剪辑 / 视觉</span><ul class="chips"><li>剪映</li><li>Premiere</li><li>Photoshop</li><li>可画</li><li>稿定设计</li><li>Nuendo</li></ul></div>
     <div><span>投放 / 数据</span><ul class="chips"><li>巨量引擎</li><li>巨量千川</li><li>巨量星图</li><li>巨量算数</li><li>蝉妈妈</li><li>飞瓜</li></ul></div>
@@ -275,7 +275,7 @@ PAGE = f'''<!doctype html>
   <div class="sec-head">
     <p class="kicker">Selected Videos</p>
     <h2>独立制作视频作品</h2>
-    <p class="sec-sub">品牌联动、带货信息流和自孵化达人号三类内容，数据为上线后自然流或投放实绩。所有视频点开即可在线播放。</p>
+    <p class="sec-sub">品牌联动、带货信息流和自孵化达人号三类内容，数据为上线后自然流或投放实绩。<br>所有视频点开即可在线播放。（低画质高速预览）</p>
   </div>
   <div class="group-head"><h3>品牌联动 · IP 官号</h3><p>游戏 / 汽车 / 快消 / 文博跨界合作与官号栏目</p></div>
   {vgrid(["A1", "A3", "A7", "A8", "A4", "A2", "A6", "A9"], "brand-v", "works")}
@@ -306,7 +306,7 @@ PAGE = f'''<!doctype html>
   <div class="group-head" style="margin-top:80px"><h3>分平台数据表现</h3><p>自然流数据截图节选</p></div>
   {strip([("data-xt-dy", "抖音 · 刑天 15 周年系列"), ("data-xt-bili", "B站 · 刑天 15 周年系列，1534.3W 播放"), ("data-hot", "抖音 · 铠甲勇士登上热榜 TOP13")], "data", "three", "3/4")}
   <div style="height:16px"></div>
-  {strip([("data-pcg", "抖音 PCG · 官号内容"), ("data-ugc", "抖音 UGC · 自孵化素人号"), ("data-sph", "视频号 · 自然流"), ("data-wb", "微博 · 自然流")], "data", "", "16/9")}
+  {strip([("data-pcg", "抖音 PCG · 官号内容"), ("data-ugc", "抖音 UGC · 自孵化素人号"), ("data-sph", "视频号 · 自然流"), ("data-wb", "微博 · 自然流")], "data", "pair", "16/9")}
   <ul class="facts">
     <li><b>8800W+</b>单条最高播放</li><li><b>359.5W</b>单条最高点赞</li><li><b>6W+</b>单条最高评论</li><li><b>1534.3W</b>B站系列内容播放</li>
   </ul>
@@ -323,7 +323,7 @@ PAGE = f'''<!doctype html>
         <p class="sec-sub">覆盖快消、3C、汽车、美妆、文旅、食品、家居等行业。合作形式包括品牌定制内容、IP 联名授权联动、线上线下整合传播。在奥飞期间 IP 授权品牌方 5 家、广告商单 ¥220W+，带动玩具销售 GMV ¥490W+。</p>
       </div>
       <div class="brand-list">{"".join(f"<span>{e(b)}</span>" for b in brands)}</div>
-      <p class="brand-note">以上为部分合作品牌；娇兰佳人期间联动品牌方 120+，积累了多品类品牌资源。</p>
+      <p class="brand-note">以上为部分合作品牌；奥飞/网易/娇兰任职期间联动品牌方180+，积累了多品类品牌资源。</p>
     </div>
   </div>
   <div class="group-head" style="margin-top:64px"><h3>案例一览</h3><p>点击查看大图</p></div>
@@ -415,7 +415,7 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=1"></script>
+<script src="assets/i18n.js?v=2"></script>
 <script src="assets/app.js?v=4"></script>
 </body>
 </html>

@@ -149,9 +149,10 @@ html[lang="en"] .timeline ul li { white-space: normal; }
 .vcard .pi::before { content: ""; position: absolute; left: 22px; top: 18px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent #fff; }
 .vcard:hover .pi { opacity: 1; }
 .vcard h4 { margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 1.45; }
-.vgrid.inline { grid-template-columns: repeat(3, 1fr); gap: 22px 28px; }
-.vgrid.inline .vcard { display: grid; grid-template-columns: 132px 1fr; grid-template-rows: auto auto; column-gap: 16px; row-gap: 2px; align-items: center; }
-.vgrid.inline .thumb { grid-row: 1 / span 2; }
+.vgrid.inline { grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
+.vgrid.inline .vcard { display: grid; grid-template-columns: 176px 1fr; grid-template-rows: auto auto; column-gap: 16px; row-gap: 4px; align-items: center; }
+.vgrid.inline .thumb { grid-row: 1 / span 2; aspect-ratio: 9 / 16; }
+.vgrid.inline .vcard .thumb img { object-fit: contain; background: #141414; }
 .vgrid.inline .vcard h4 { margin-top: 0; align-self: end; }
 .vgrid.inline .vcard p { align-self: start; }
 .vgrid.inline .badge { font-size: 18px; left: 10px; bottom: 10px; }
@@ -186,7 +187,7 @@ html[lang="en"] .timeline ul li { white-space: normal; }
 .strip .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
 .strip li:hover .ph img { transform: scale(1.03); }
 .strip span { display: block; font-size: 13px; color: var(--muted); margin-top: 10px; }
-.strip.two { grid-template-columns: repeat(2, 1fr); }
+.strip.two, .strip.pair { grid-template-columns: repeat(2, 1fr); }
 .strip.three { grid-template-columns: repeat(3, 1fr); }
 .strip.five { grid-template-columns: repeat(5, 1fr); }
 .strip .wide { grid-column: span 2; }
@@ -278,6 +279,7 @@ html[lang="en"] .timeline ul li { white-space: normal; }
   .case-body .video { max-width: 360px; }
   .steps.six { grid-template-columns: repeat(3, 1fr); }
   .vgrid.inline { grid-template-columns: 1fr; }
+  .vgrid.inline .vcard { grid-template-columns: 200px 1fr; }
   .vgrid.works { grid-template-columns: repeat(2, 1fr); }
   .vgrid.works .vcard.land { grid-column: span 2; }
   .accounts { grid-template-columns: repeat(2, 1fr); }
@@ -294,6 +296,8 @@ html[lang="en"] .timeline ul li { white-space: normal; }
   .logo { font-size: 18px; }
   .group-head { flex-direction: column; align-items: flex-start; gap: 4px; }
   .accounts, .services, .strip.three, .strip.two { grid-template-columns: 1fr; }
+  .strip.pair { grid-template-columns: repeat(2, 1fr); }
+  .vgrid.inline .vcard { grid-template-columns: 148px 1fr; }
   .acc.big { grid-column: auto; flex-direction: column; align-items: stretch; }
   .acc.big .ph { width: 100%; }
   .vgrid, .vgrid.works { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
