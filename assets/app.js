@@ -6,6 +6,14 @@
   const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // #top 挂在吸顶导航上，浏览器会认为它一直可见，点左上角不会滚回页面顶部
+  $$('a[href="#top"]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (location.hash !== '#top') history.pushState(null, '', '#top');
+  }));
+
   // 同一时间只放一个视频
   document.addEventListener('play', (e) => $$('video').forEach((v) => { if (v !== e.target) v.pause(); }), true);
 
