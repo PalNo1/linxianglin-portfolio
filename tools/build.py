@@ -278,9 +278,9 @@ PAGE = f'''<!doctype html>
     <p class="sec-sub">品牌联动、带货信息流和自孵化达人号三类内容，数据为上线后自然流或投放实绩。所有视频点开即可在线播放。</p>
   </div>
   <div class="group-head"><h3>品牌联动 · IP 官号</h3><p>游戏 / 汽车 / 快消 / 文博跨界合作与官号栏目</p></div>
-  {vgrid(["A1", "A3", "A5", "A7", "A8", "A4", "A2", "A6", "A9"], "brand-v", "works")}
+  {vgrid(["A1", "A3", "A7", "A8", "A4", "A2", "A6", "A9"], "brand-v", "works")}
   <div class="group-head"><h3>带货 · 信息流</h3><p>货架内容与信息流广告，信息流投放累计销售 ¥1000W+</p></div>
-  {vgrid(["C2", "C3", "C7", "C8", "C4", "C1", "C5", "C6"], "sale-v", "works")}
+  {vgrid(["C2", "C3", "C7", "C8", "C4", "C1", "C5"], "sale-v", "works")}
   <div class="group-head"><h3>达人 · 素人号矩阵</h3><p>自孵化的素人号、cos 号、营销号与美业号</p></div>
   {vgrid(["D2", "D7", "D1", "D3", "D5", "D6", "D4", "D9", "D10", "D11"], "kol-v", "works")}
   <p class="fine">标注「节选」的视频只展示前 100 秒。</p>
