@@ -191,9 +191,8 @@ PAGE = f'''<!doctype html>
       <a href="#videos">视频作品</a>
       <a href="#accounts">账号运营</a>
       <a href="#brands">品牌合作</a>
-      <a href="#experience">经历</a>
+      <a href="#experience">工作履历</a>
       <a href="#services">合作方向</a>
-      <a href="#contact">联系</a>
     </nav>
     <button class="lang" type="button" id="lang" aria-label="Switch to English">EN</button>
     <a class="btn btn-sm" href="#contact">联系合作</a>
@@ -337,7 +336,7 @@ PAGE = f'''<!doctype html>
 <section id="experience" class="section wrap">
   <div class="sec-head">
     <p class="kicker">Experience</p>
-    <h2>工作经历</h2>
+    <h2>工作履历</h2>
   </div>
   <ol class="timeline">
     <li>
@@ -390,11 +389,12 @@ PAGE = f'''<!doctype html>
 <section id="contact" class="section contact wrap">
   <p class="kicker">Get in touch</p>
   <h2>聊聊下一支片子，<br>或者下一个账号。</h2>
-  <p class="lede">远程 AI 导演、漫剧、品牌短片和 MV 都可以聊，也欢迎内容方向的全职机会。</p>
   <div class="contact-pills">
     <a class="btn" href="tel:{PHONE}">电话 / 微信：{PHONE}</a>
     <span class="btn btn-ghost">广州 · 支持远程协作</span>
     <a class="btn btn-ghost" href="https://pan.baidu.com/s/1NEf6uInW4izyBh-TYztUZg?pwd=1122" target="_blank" rel="noopener">作品原片 · 百度网盘</a>
+    <a class="btn btn-ghost" href="files/lin-xianglin-portfolio.pdf" download="林向林-新媒体作品集.pdf">下载作品集 PDF</a>
+    <a class="btn btn-ghost" href="files/lin-xianglin-resume.pdf" download="林向林-简历.pdf">下载简历 PDF</a>
   </div>
 </section>
 
