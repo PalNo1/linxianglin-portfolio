@@ -134,12 +134,15 @@ p { margin: 0; }
 .vgrid.works .vcard.land { grid-column: span 2; }
 .vgrid.works .vcard.land .thumb { aspect-ratio: 16 / 9; }
 .vgrid.works .vcard .thumb img { object-fit: contain; background: #141414; }
-.vgrid.works .vcard.short .thumb { aspect-ratio: 3 / 4; }
-.vgrid.works .vcard.short .thumb img { object-fit: cover; object-position: center 15%; }
-.preview-note { display: flex; align-items: center; gap: 12px; margin: 28px 0 4px; color: var(--night-muted); font-size: 13px; letter-spacing: .16em; }
-.preview-note i { position: relative; width: 14px; height: 22px; flex: none; }
-.preview-note i::before { content: ""; position: absolute; left: 6px; top: 0; width: 1px; height: 12px; background: #F07A62; }
-.preview-note i::after { content: ""; position: absolute; left: 2px; top: 9px; width: 8px; height: 8px; border-right: 1px solid #F07A62; border-bottom: 1px solid #F07A62; transform: rotate(45deg); }
+.vgrid.works .vcard.short .thumb { aspect-ratio: 7 / 8; }
+.vgrid.works .vcard.short.crop-top .thumb img { object-fit: cover; object-position: center 86%; }
+.vgrid.works .vcard.short.crop-bottom .thumb img { object-fit: cover; object-position: center top; }
+#aigc .sec-head { margin-bottom: 0; }
+.preview-note { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 128px; margin: 0; color: var(--night-ink); font-size: 22px; font-weight: 700; letter-spacing: .12em; animation: preview-bob 2.6s ease-in-out infinite; }
+.preview-note i { position: relative; width: 16px; height: 26px; flex: none; }
+.preview-note i::before { content: ""; position: absolute; left: 7px; top: 0; width: 1.5px; height: 14px; background: #F07A62; }
+.preview-note i::after { content: ""; position: absolute; left: 3px; top: 11px; width: 9px; height: 9px; border-right: 1.5px solid #F07A62; border-bottom: 1.5px solid #F07A62; transform: rotate(45deg); }
+@keyframes preview-bob { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
 html[lang="en"] .timeline ul li { white-space: normal; }
 #videos .group-head { margin: 40px 0 16px; }
 .vcard { cursor: pointer; }
@@ -309,7 +312,8 @@ html[lang="en"] .timeline ul li { white-space: normal; }
   .vgrid, .vgrid.works { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
   .vgrid.works .vcard.land { grid-column: span 2; }
   .flow { grid-template-columns: repeat(2, 1fr); }
+  .preview-note { font-size: 18px; letter-spacing: .08em; min-height: 96px; }
   .steps, .steps.six { grid-template-columns: 1fr 1fr; }
   .lb-nav { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .rev { opacity: 1; transform: none; } .hs-img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rev { opacity: 1; transform: none; } .hs-img { transition: none; } .preview-note { animation: none; } }

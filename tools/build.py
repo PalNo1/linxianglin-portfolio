@@ -26,14 +26,14 @@ VIDEOS = {
     "B5": ("铠甲勇士 AI 短剧", "526w", "播放", "AI 生成 · 剧情短剧"),
     "B6": ("AI 漫剧 · 付费内容", "APP", "付费", "AI 漫剧 · App 付费上架"),
     "B7": ("AI 漫剧 · 星际篇", "12w", "播放", "AI 漫剧 · 科幻题材"),
-    "C1": ("外贸积木 · 货架视频 01", "245w", "销售", "积木玩具 · 商品展示"),
-    "C2": ("外贸积木 · 货架视频 02", "584w", "销售", "积木玩具 · 商品展示"),
-    "C3": ("外贸积木 · 货架视频 03", "114w", "销售", "积木玩具 · 商品展示"),
+    "C1": ("外贸积木 · 货架视频", "245w", "销售", "积木玩具 · 商品展示"),
+    "C2": ("外贸积木 · 货架视频", "584w", "销售", "积木玩具 · 商品展示"),
+    "C3": ("外贸积木 · 货架视频", "114w", "销售", "积木玩具 · 商品展示"),
     "C4": ("网易春风 · 货架视频", "47w", "销售", "成人用品品牌 · 商品展示"),
     "C5": ("KONO 洗护 · 信息流", "¥129w", "销售", "国货洗护 · 信息流投放"),
-    "C6": ("网易春风 · 信息流 01", "¥12w", "销售", "成人用品品牌 · 信息流投放"),
-    "C7": ("网易春风 · 信息流 02", "¥4w", "销售", "成人用品品牌 · 二次元向"),
-    "C8": ("网易春风 · 信息流 03", "¥2w", "销售", "成人用品品牌 · 二次元向"),
+    "C6": ("网易春风 · 信息流", "¥12w", "销售", "成人用品品牌 · 信息流投放"),
+    "C7": ("网易春风 · 信息流", "¥4w", "销售", "成人用品品牌 · 二次元向"),
+    "C8": ("网易春风 · 信息流", "¥2w", "销售", "成人用品品牌 · 二次元向"),
     "D1": ("抖音 UGC · 聊天记录体", "2000w", "播放", "自孵化素人号"),
     "D2": ("抖音热梗 · 铠甲 cos", "811w", "播放", "自孵化达人号"),
     "D3": ("抖音 cos · 群像", "682w", "播放", "自孵化达人号"),
@@ -62,7 +62,7 @@ def vcard(code, group):
     t, num, unit, note = VIDEOS[code]
     c = code.lower()
     land = " land" if MEDIA[code]["w"] > MEDIA[code]["h"] else ""
-    short = " short" if code in {"C1", "C5"} else ""
+    short = {"C1": " short crop-top", "C5": " short crop-bottom"}.get(code, "")
     ex = " · 节选" if code in EXCERPT else ""
     return f'''<div class="vcard{land}{short}" data-lb="{group}" data-video="media/{c}.mp4" data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
   <div class="thumb"><img loading="lazy" src="img/v/{c}.jpg" alt="{e(t)}"><span class="dur">{dur(code)}{ex}</span><i class="pi"></i><b class="badge">{e(num)}<small>{e(unit)}</small></b></div>
@@ -179,7 +179,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 </head>
 <body>
 
@@ -237,8 +237,9 @@ PAGE = f'''<!doctype html>
       <p class="kicker">AIGC Works</p>
       <h2>AI 短片 · 短剧 · 漫剧</h2>
       <p class="sec-sub">在奥飞和网易期间用 AI 做的 IP 内容与品牌商单，AI 广告和剧情片累计曝光 4500W+，<br>带来直接广告收益 40W+。以下作品从选题、脚本、分镜到生成与剪辑均由我独立完成。</p>
-      <p class="preview-note"><i aria-hidden="true"></i>低画质高速预览</p>
-    </div></div>
+    </div>
+    <p class="preview-note"><i aria-hidden="true"></i>低画质高速预览</p>
+    </div>
     {aigc_cases}
     <div class="wrap">
       <div class="group-head"><h3>更多 AIGC 作品</h3><p>点击卡片播放</p></div>
@@ -416,7 +417,7 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=3"></script>
+<script src="assets/i18n.js?v=4"></script>
 <script src="assets/app.js?v=4"></script>
 </body>
 </html>
