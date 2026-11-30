@@ -68,8 +68,9 @@ def vcard(code, group):
 </div>'''
 
 
-def vgrid(codes, group):
-    return '<div class="vgrid">\n' + "\n".join(vcard(c, group) for c in codes) + "\n</div>"
+def vgrid(codes, group, cls=""):
+    name = ("vgrid " + cls).strip()
+    return f'<div class="{name}">\n' + "\n".join(vcard(c, group) for c in codes) + "\n</div>"
 
 
 def case_video(code, label="播放成片"):
@@ -99,16 +100,14 @@ def case(num, code, typ, title, small, meta, paras, extra="", facts=None):
     return f'''
   <article class="case" data-num="{num}">
     <div class="wrap">
-      <div class="case-head">
-        <div>
-          <p class="case-type">{e(typ)}</p>
-          <h3>{e(title)}<small>{e(small)}</small></h3>
-        </div>
-        <dl class="meta">{m}</dl>
-      </div>
       <div class="case-body{wide}">
         {case_video(code)}
-        <div class="case-text">{p}{f}</div>
+        <div class="case-copy">
+          <p class="case-type">{e(typ)}</p>
+          <h3>{e(title)}<small>{e(small)}</small></h3>
+          <dl class="meta">{m}</dl>
+          <div class="case-text">{p}{f}</div>
+        </div>
       </div>
       {extra}
     </div>
@@ -128,7 +127,6 @@ aigc_cases = "".join([
          [("我负责", "选题、分镜、AI 生成、剪辑"), ("片长", "10 秒 · 横屏"), ("工具", TOOLS_AI)],
          ["10 秒的小片：一台折叠屏手机在星空里缓缓展开，屏幕里是满月和铠甲战士的剪影，战士一步踏出屏幕，最后定格在巨大的满月前。画面做成电影感横屏，粉丝截图就能当壁纸。",
           "时长短、记忆点集中，上线后拿到 427w 播放、32.6w 点赞、1.7w 评论。"],
-         extra=strip([("ai-3", "《月下》 · 竖版封面"), ("ai-2", "红米 × 铠甲 · 商单封面"), ("ai-1", "铠甲勇士 AI 短剧 · 封面")], "aigc-stills", "three", "3/4"),
          facts=[("427w", "播放"), ("32.6w", "点赞"), ("1.7w", "评论")]),
     case("03", "B5", "AIGC · 剧情短剧 · 抖音 @铠甲勇士", "铠甲勇士 AI 短剧", "剧情短剧 · 526w 播放",
          [("我负责", "剧本、分镜、角色一致性、AI 生成、剪辑"), ("类型", "IP 剧情向短剧"), ("工具", TOOLS_AI)],
@@ -156,7 +154,6 @@ hs_dots = "\n".join(
 accounts = [
     ("acc-kjys-ks", "快手 · 铠甲勇士", "715.7W+", "粉丝", "奥飞头部 IP 官号，快手号 1862346670"),
     ("acc-xyk-bili", "B站 · 星夜铠", "4.5W", "粉丝", "奥飞新特摄 IP，内容制作 + 粉丝群运营"),
-    ("acc-tryfun-wb", "微博 · TRYFUN 春风", "14.2W", "粉丝", "网易春风品牌官博"),
     ("acc-tryfun-dy", "抖音 · tryfun 旗舰店", "37.8W", "粉丝", "网易春风，从账号定位到日常更新全程负责"),
     ("acc-kono", "抖音 · KONO 精选", "274.7W", "粉丝", "国货洗护品牌，信息流广告制作与投放"),
     ("acc-gialen", "微博 · 娇兰佳人", "74.6W", "粉丝", "连锁美妆品牌，内容运营 + 品牌商务"),
@@ -176,12 +173,12 @@ PAGE = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>林向林 · AI 影像导演 / 新媒体内容作品集</title>
-<meta name="description" content="林向林的作品集：AI 短片、AI 短剧与漫剧、品牌商单、IP 账号矩阵运营与活动策划。5 年头部 IP 与品牌内容经验，单条最高播放 8800W+。">
+<meta name="description" content="林向林的作品集：AI 短片、AI 短剧与漫剧、品牌商单、IP 账号矩阵运营。5 年头部 IP 与品牌内容经验，单条最高播放 8800W+。">
 <meta property="og:title" content="林向林 · AI 影像导演 / 新媒体内容作品集">
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body>
 
@@ -193,7 +190,6 @@ PAGE = f'''<!doctype html>
       <a href="#videos">视频作品</a>
       <a href="#accounts">账号运营</a>
       <a href="#brands">品牌合作</a>
-      <a href="#events">活动策划</a>
       <a href="#experience">经历</a>
       <a href="#services">合作方向</a>
       <a href="#contact">联系</a>
@@ -207,8 +203,8 @@ PAGE = f'''<!doctype html>
 <section class="hero wrap">
   <div class="hero-text">
     <p class="kicker">AI Director · Content Creator</p>
-    <h1><span class="name">林向林</span><span class="tag">AI 影像导演 · 新媒体内容主理人</span></h1>
-    <p class="lede">5 年头部 IP 与品牌内容经验，先后在娇兰佳人、网易、奥飞做内容，现任奥飞内容主管，操盘「铠甲勇士」等特摄 IP 的社媒矩阵。用 Seedance、Flux、Midjourney 等 AI 工具搭起「脚本 — 分镜 — 成片」工作流，独立产出 AI 短片、短剧、漫剧和品牌商单。</p>
+    <h1><span class="name">Lin</span><span class="tag">AI 影像导演 · 新媒体内容主理人</span></h1>
+    <p class="lede">5 年头部 IP 与品牌内容经验，也独立制作漫剧和 MV。<br>从拆剧本、画分镜、锁角色和场景资产，到生成镜头、剪辑配乐都能自己跑通。</p>
     <div class="hero-cta">
       <a class="btn" href="#aigc">看作品</a>
       <a class="btn btn-ghost" href="#contact">联系合作</a>
@@ -244,22 +240,34 @@ PAGE = f'''<!doctype html>
     {aigc_cases}
     <div class="wrap">
       <div class="group-head"><h3>更多 AIGC 作品</h3><p>点击卡片播放</p></div>
-      {vgrid(["B1", "B2", "B7", "D8"], "aigc-more")}
-      <div class="group-head"><h3>AI 视频制作流程</h3><p>沉淀为团队 SOP，内容制作成本降低 65%</p></div>
-      <ol class="flow">
-        <li><b>选题拆解</b><span>明确视频目标与内容方向</span></li>
-        <li><b>脚本文案</b><span>选题 → 脚本 → 文案定稿</span></li>
-        <li><b>分镜设计</b><span>AI 辅助镜头拆分与画面参考</span></li>
-        <li><b>视频生成</b><span>AI 生图 → AI 生视频，逐镜挑片修补</span></li>
-        <li><b>剪辑包装</b><span>剪辑、调色、字幕、音效成片</span></li>
-        <li><b>投放复盘</b><span>控评、数据回流，反哺下一轮选题</span></li>
-      </ol>
-      <ul class="chips">
-        <li>Seedance</li><li>Flux</li><li>Midjourney</li><li>即梦</li><li>通义万相</li><li>Stable Diffusion</li><li>DALL·E 3</li><li>GPT</li><li>Codex</li><li>Cursor</li><li>剪映</li><li>Photoshop</li><li>Nuendo</li>
-      </ul>
+      {vgrid(["B1", "B2", "B7"], "aigc-more", "inline")}
     </div>
   </section>
 </div>
+
+<section id="workflow" class="section wrap">
+  <div class="sec-head">
+    <p class="kicker">Process &amp; Tools</p>
+    <h2>制作流程与工具</h2>
+    <p class="sec-sub">一条 AIGC 内容从选题到复盘的六步流程，也是目前团队在跑的标准作业方式。</p>
+  </div>
+  <ol class="steps six">
+    <li><b>选题拆解</b><span>明确视频目标与内容方向，先定注意力钩子。</span></li>
+    <li><b>脚本文案</b><span>选题 → 脚本 → 文案定稿，卡点前置到文字阶段。</span></li>
+    <li><b>分镜设计</b><span>AI 辅助镜头拆分与画面参考，锁定风格与时长。</span></li>
+    <li><b>视频生成</b><span>AI 生图 + AI 生视频，一致性方案保证角色不飘。</span></li>
+    <li><b>剪辑包装</b><span>剪辑、字幕、音效与成片，多平台适配输出。</span></li>
+    <li><b>投放复盘</b><span>控评、数据回流与下一轮选题，形成闭环。</span></li>
+  </ol>
+  <p class="fine">常规档期：单条短视频 3–5 个工作日；AI 短片 7–10 个工作日；系列化项目按周迭代。</p>
+  <div class="toolrows">
+    <div><span>AI 生成分镜画面</span><ul class="chips"><li>Seedance</li><li>Flux</li><li>Midjourney</li></ul></div>
+    <div><span>AI 生图 / 设计</span><ul class="chips"><li>DALL·E 3</li><li>Stable Diffusion</li><li>即梦</li><li>可灵</li><li>通义万相</li></ul></div>
+    <div><span>选题 / 方案提效</span><ul class="chips"><li>WorkBuddy</li><li>千问办公</li><li>Cursor</li><li>GPT</li><li>DeepSeek</li><li>Codex</li></ul></div>
+    <div><span>剪辑 / 视觉</span><ul class="chips"><li>剪映</li><li>Premiere</li><li>Photoshop</li><li>可画</li><li>稿定设计</li><li>Nuendo</li></ul></div>
+    <div><span>投放 / 数据</span><ul class="chips"><li>巨量引擎</li><li>巨量千川</li><li>巨量星图</li><li>巨量算数</li><li>蝉妈妈</li><li>飞瓜</li></ul></div>
+  </div>
+</section>
 
 <!-- 视频作品 -->
 <section id="videos" class="section wrap">
@@ -305,16 +313,14 @@ PAGE = f'''<!doctype html>
 
 <!-- 品牌合作 -->
 <section id="brands" class="section wrap">
-  <div class="sec-head">
-    <p class="kicker">Brand Partnership</p>
-    <h2>200+ 品牌商业化合作</h2>
-    <p class="sec-sub">覆盖快消、3C、汽车、美妆、文旅、食品、家居等行业；合作形式包括品牌定制内容、IP 联名授权联动、线上线下整合传播。在奥飞期间 IP 授权品牌方 5 家、广告商单 ¥220W+，带动玩具销售 GMV ¥490W+。</p>
-  </div>
   <div class="brands">
+    <div class="logo-wall" data-lb="brand" data-cap="部分合作品牌"><img loading="lazy" src="img/brand-wall.jpg" alt="合作品牌墙"></div>
     <div>
-      <div class="logo-wall" data-lb="brand" data-cap="部分合作品牌"><img loading="lazy" src="img/brand-wall.jpg" alt="合作品牌墙"></div>
-    </div>
-    <div>
+      <div class="sec-head">
+        <p class="kicker">Brand Partnership</p>
+        <h2>200+ 品牌商业化合作</h2>
+        <p class="sec-sub">覆盖快消、3C、汽车、美妆、文旅、食品、家居等行业。合作形式包括品牌定制内容、IP 联名授权联动、线上线下整合传播。在奥飞期间 IP 授权品牌方 5 家、广告商单 ¥220W+，带动玩具销售 GMV ¥490W+。</p>
+      </div>
       <div class="brand-list">{"".join(f"<span>{e(b)}</span>" for b in brands)}</div>
       <p class="brand-note">以上为部分合作品牌；娇兰佳人期间联动品牌方 120+，积累了多品类品牌资源。</p>
     </div>
@@ -325,25 +331,6 @@ PAGE = f'''<!doctype html>
   {strip([("brand-kfc", "肯德基 × 埃及展 · 展馆联动"), ("brand-nyw", "南越王 × 埃及展"), ("brand-nlc", "国家图书馆 × 小西天展"), ("brand-gialen-zlf", "娇兰佳人 × 周六福 · 新年联名"), ("brand-dianping", "大众点评 × 娇兰佳人 · 神评活动")], "brand", "five", "3/4")}
 </section>
 
-<!-- 活动策划 -->
-<section id="events" class="section wrap">
-  <div class="sec-head">
-    <p class="kicker">Event Planning</p>
-    <h2>线上直播 × 线下快闪</h2>
-    <p class="sec-sub">铠甲勇士刑天 15 周年纪念直播：主演连麦互动，并在直播里官宣成都快闪活动。我全链路负责流程策划、讲稿编写与活动跟场。2026 年 15 周年主题展台落地上海 BW、广州萤火虫与成都快闪。</p>
-  </div>
-  <div class="case-body">
-    <ol class="strip" style="grid-template-columns:1fr"><li data-lb="ev" data-cap="铠甲勇士刑天 15 周年纪念直播 · 主演连麦"><div class="ph" style="--ar:620/1268"><img loading="lazy" src="img/ev-live.jpg" alt="15 周年纪念直播"></div><span>15 周年纪念直播 · 主演连麦</span></li></ol>
-    <div>
-      <ul class="facts" style="margin-top:0">
-        <li><b>3W+</b>单场在线人数</li><li><b>255.5W</b>累计点赞</li><li><b>3 城</b>线下展台 / 快闪</li>
-      </ul>
-      <div style="height:28px"></div>
-      {strip([("ev-4", "15 周年主题展台 · 主演见面"), ("ev-1", "主题展台 · 铠甲战士陈列"), ("ev-3", "快闪现场 · 铠甲战士装置"), ("ev-2", "快闪现场 · 角色巡游"), ("ev-poster", "上海 BW 参展海报", "wide")], "ev", "two", "3/2")}
-    </div>
-  </div>
-</section>
-
 <!-- 经历 -->
 <section id="experience" class="section wrap">
   <div class="sec-head">
@@ -352,28 +339,28 @@ PAGE = f'''<!doctype html>
   </div>
   <ol class="timeline">
     <li>
-      <div><p class="when">2026.04 — 至今</p><p class="co">奥飞娱乐</p><p class="role">内容主管</p></div>
+      <div><p class="when">2026.04 — 2026.11</p><p class="co">奥飞娱乐</p><p class="role">内容主管</p></div>
       <ul>
-        <li><b>内容运营：</b>策划铠甲勇士等 IP 社媒内容与账号矩阵，账号条均点赞 20w+，单条最高播放 8000w。</li>
-        <li><b>AIGC：</b>用 Seedance、Codex 等工具产出铠甲勇士热梗与短剧，搭建「脚本 — 分镜 — 成片」自动化工作流，AI 广告 / 剧情片累计曝光 4500w+，直接广告收益 40w+。</li>
-        <li><b>团队管理：</b>统筹 3 个特摄 IP 的社媒选题、内容制作与正剧品控，订立内容生产 SOP 和 AIGC 工作流，每周数据复盘与脑暴。</li>
-        <li><b>商业变现：</b>承接 IP 商单，线上「联名授权 — 账号商单 — 玩具带货」+ 线下快闪；IP 授权品牌方 5 家、广告商单 ¥220w+、带动玩具 GMV ¥490w+。</li>
+        <li><b>内容运营：</b>操盘铠甲勇士等 IP 矩阵，条均点赞 20w+，单条最高 8000w。</li>
+        <li><b>AIGC：</b>搭建脚本到成片的工作流，曝光 4500w+，广告收益 40w+。</li>
+        <li><b>团队管理：</b>统筹 3 个特摄 IP 的选题与制作，订立 SOP 与 AIGC 流程。</li>
+        <li><b>商业变现：</b>授权 5 家、商单 ¥220w+，带动玩具 GMV ¥490w+。</li>
       </ul>
     </li>
     <li>
       <div><p class="when">2024.07 — 2026.02</p><p class="co">网易 · 春风</p><p class="role">内容运营</p></div>
       <ul>
-        <li><b>账号运营：</b>独立负责品牌与 IP 账号多平台矩阵，社媒年曝光 5000w+（自然流），孵化 15 个成品账号，矩阵增粉 30w+。</li>
-        <li><b>AIGC：</b>用 Seedance、Flux、Midjourney 产出视频素材，内容制作成本降低 65%；20 个月 AI 视频总曝光 1400w。</li>
-        <li><b>整合营销：</b>统筹团队制作信息流广告，付费流量营收 ¥1000w / 年。</li>
+        <li><b>账号运营：</b>独立负责多平台矩阵，年曝光 5000w+，孵化 15 个账号、增粉 30w+。</li>
+        <li><b>AIGC：</b>用 AI 把制作成本降低 65%，20 个月 AI 视频曝光 1400w。</li>
+        <li><b>整合营销：</b>统筹信息流广告，付费流量年营收 ¥1000w。</li>
       </ul>
     </li>
     <li>
       <div><p class="when">2022.10 — 2024.07</p><p class="co">娇兰佳人</p><p class="role">内容运营</p></div>
       <ul>
-        <li><b>品牌运营：</b>负责各社媒平台与品牌官网内容，社媒年曝光 2800w+（自然流），矩阵增粉 15w+，制作抖音 / 推文 500+ 条。</li>
-        <li><b>电商销售：</b>小程序 / 抖店年 GMV ¥80w，售出同城团券 7000+；建立「总部 + 区域 + 门店」三级内容中台，统筹 6 个事业部、30+ 员工。</li>
-        <li><b>整合营销：</b>社媒与官网联动销售、公关与异业合作，联动品牌方 120+。</li>
+        <li><b>品牌运营：</b>负责全平台与官网内容，年曝光 2800w+，矩阵增粉 15w+。</li>
+        <li><b>电商销售：</b>年 GMV ¥80w，同城团券 7000+，统筹 6 个事业部的内容中台。</li>
+        <li><b>整合营销：</b>联动品牌方 120+，覆盖销售、公关与异业合作。</li>
       </ul>
     </li>
   </ol>
@@ -393,39 +380,20 @@ PAGE = f'''<!doctype html>
     <div class="svc"><h4>MV 与音乐视觉</h4><p>按节拍与段落设计视觉叙事，AI 生成画面 + 剪辑卡点，适合歌曲宣发与音乐短视频切片。</p><p class="deliv">输出：完整 MV · 封面视觉 · 短视频切片</p></div>
     <div class="svc"><h4>视觉设计 / KV</h4><p>AI 出图结合 PS 精修，做 IP 海报、活动主视觉、联名物料与社媒封面。</p><p class="deliv">输出：主视觉 · 海报 · 社媒物料</p></div>
     <div class="svc"><h4>IP 社媒内容与矩阵</h4><p>从 0 起号到百万粉官号都做过，熟悉抖音 / B站 / 小红书 / 视频号自然流爆款逻辑。</p><p class="deliv">输出：账号定位 · 选题体系 · 内容 SOP</p></div>
-    <div class="svc"><h4>信息流与内容变现</h4><p>信息流投放销售 ¥1000w+、社媒内容引流变现 ¥1300w+，能把内容和生意算在一起。</p><p class="deliv">输出：信息流素材 · 货架视频 · 投放复盘</p></div>
-  </div>
-</section>
-
-<!-- 流程 -->
-<section id="process" class="section process-band">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="kicker">Workflow</p>
-      <h2>合作流程</h2>
-    </div>
-    <ol class="steps">
-      <li><b>需求与调性</b><span>对齐参考片、画风、时长、平台与交付比例。</span></li>
-      <li><b>脚本与分镜</b><span>拆好景别、机位、台词与卡点节奏，先确认再开工。</span></li>
-      <li><b>资产锁定</b><span>角色定妆、产品外观、主场景先定稿，保证全片一致。</span></li>
-      <li><b>镜头生成</b><span>按分镜逐镜生成、挑片、局部修补。</span></li>
-      <li><b>剪辑与声音</b><span>剪辑、调色、字幕、配音与音效。</span></li>
-      <li><b>交付与复盘</b><span>横竖屏成片与封面，上线后可配合数据复盘。</span></li>
-    </ol>
-    <p class="fine">具体排期按脚本时长、镜头密度与反馈轮数沟通确认。</p>
+    <div class="svc"><h4>信息流与内容变现</h4><p>信息流投放销售 ¥1000w+、社媒内容引流变现 ¥1300w+，能让内容和生意做结合。</p><p class="deliv">输出：信息流素材 · 货架视频 · 投放复盘</p></div>
   </div>
 </section>
 
 <!-- 联系 -->
 <section id="contact" class="section contact wrap">
-  <p class="kicker">Contact</p>
-  <h2>联系与合作</h2>
-  <p class="lede">远程 AI 导演、漫剧 / 短剧、品牌短片、MV 与视觉设计项目都可以聊，也欢迎内容方向的全职机会。</p>
-  <dl class="contact-list">
-    <div><dt>电话 / 微信</dt><dd><span class="sel">{PHONE}</span> <button class="copy" type="button" data-copy="{PHONE}">复制</button></dd></div>
-    <div><dt>所在城市</dt><dd>广州 · 支持远程协作</dd></div>
-    <div><dt>作品原片</dt><dd><a href="https://pan.baidu.com/s/1NEf6uInW4izyBh-TYztUZg?pwd=1122" target="_blank" rel="noopener">百度网盘（提取码 1122）</a></dd></div>
-  </dl>
+  <p class="kicker">Get in touch</p>
+  <h2>聊聊下一支片子，<br>或者下一个账号。</h2>
+  <p class="lede">远程 AI 导演、漫剧、品牌短片和 MV 都可以聊，也欢迎内容方向的全职机会。</p>
+  <div class="contact-pills">
+    <a class="btn" href="tel:{PHONE}">电话 / 微信：{PHONE}</a>
+    <span class="btn btn-ghost">广州 · 支持远程协作</span>
+    <a class="btn btn-ghost" href="https://pan.baidu.com/s/1NEf6uInW4izyBh-TYztUZg?pwd=1122" target="_blank" rel="noopener">作品原片 · 百度网盘</a>
+  </div>
 </section>
 
 </main>
