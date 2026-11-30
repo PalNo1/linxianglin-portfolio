@@ -62,8 +62,9 @@ def vcard(code, group):
     t, num, unit, note = VIDEOS[code]
     c = code.lower()
     land = " land" if MEDIA[code]["w"] > MEDIA[code]["h"] else ""
+    short = " short" if code in {"C1", "C5"} else ""
     ex = " · 节选" if code in EXCERPT else ""
-    return f'''<div class="vcard{land}" data-lb="{group}" data-video="media/{c}.mp4" data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
+    return f'''<div class="vcard{land}{short}" data-lb="{group}" data-video="media/{c}.mp4" data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
   <div class="thumb"><img loading="lazy" src="img/v/{c}.jpg" alt="{e(t)}"><span class="dur">{dur(code)}{ex}</span><i class="pi"></i><b class="badge">{e(num)}<small>{e(unit)}</small></b></div>
   <h4>{e(t)}</h4><p>{e(note)}</p>
 </div>'''
@@ -144,7 +145,6 @@ hero_slides = [
     ("ai-3", "《月下》 · 铠甲勇士 AI 热梗 · 427w 播放"),
     ("ai-2", "红米手机 × 铠甲勇士 · AI 商单 · 613w 播放"),
     ("ai-1", "铠甲勇士 AI 短剧 · 封面"),
-    ("ev-4", "铠甲勇士 15 周年 · 线下主题展台"),
 ]
 hs_imgs = "\n".join(
     f'<img class="hs-img{" active" if i == 0 else ""}" src="img/{s}.jpg" alt="{e(c)}"{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}>'
@@ -179,7 +179,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 </head>
 <body>
 
@@ -237,6 +237,7 @@ PAGE = f'''<!doctype html>
       <p class="kicker">AIGC Works</p>
       <h2>AI 短片 · 短剧 · 漫剧</h2>
       <p class="sec-sub">在奥飞和网易期间用 AI 做的 IP 内容与品牌商单，AI 广告和剧情片累计曝光 4500W+，<br>带来直接广告收益 40W+。以下作品从选题、脚本、分镜到生成与剪辑均由我独立完成。</p>
+      <p class="preview-note"><i aria-hidden="true"></i>低画质高速预览</p>
     </div></div>
     {aigc_cases}
     <div class="wrap">
@@ -275,7 +276,7 @@ PAGE = f'''<!doctype html>
   <div class="sec-head">
     <p class="kicker">Selected Videos</p>
     <h2>独立制作视频作品</h2>
-    <p class="sec-sub">品牌联动、带货信息流和自孵化达人号三类内容，数据为上线后自然流或投放实绩。<br>所有视频点开即可在线播放。（低画质高速预览）</p>
+    <p class="sec-sub">品牌联动、带货信息流和自孵化达人号三类内容，数据为上线后自然流或投放实绩。<br>所有视频点开即可在线播放（低画质高速预览）</p>
   </div>
   <div class="group-head"><h3>品牌联动 · IP 官号</h3><p>游戏 / 汽车 / 快消 / 文博跨界合作与官号栏目</p></div>
   {vgrid(["A1", "A3", "A7", "A8", "A4", "A2", "A6", "A9"], "brand-v", "works")}
@@ -415,7 +416,7 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=2"></script>
+<script src="assets/i18n.js?v=3"></script>
 <script src="assets/app.js?v=4"></script>
 </body>
 </html>

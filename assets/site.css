@@ -134,6 +134,12 @@ p { margin: 0; }
 .vgrid.works .vcard.land { grid-column: span 2; }
 .vgrid.works .vcard.land .thumb { aspect-ratio: 16 / 9; }
 .vgrid.works .vcard .thumb img { object-fit: contain; background: #141414; }
+.vgrid.works .vcard.short .thumb { aspect-ratio: 3 / 4; }
+.vgrid.works .vcard.short .thumb img { object-fit: cover; object-position: center 15%; }
+.preview-note { display: flex; align-items: center; gap: 12px; margin: 28px 0 4px; color: var(--night-muted); font-size: 13px; letter-spacing: .16em; }
+.preview-note i { position: relative; width: 14px; height: 22px; flex: none; }
+.preview-note i::before { content: ""; position: absolute; left: 6px; top: 0; width: 1px; height: 12px; background: #F07A62; }
+.preview-note i::after { content: ""; position: absolute; left: 2px; top: 9px; width: 8px; height: 8px; border-right: 1px solid #F07A62; border-bottom: 1px solid #F07A62; transform: rotate(45deg); }
 html[lang="en"] .timeline ul li { white-space: normal; }
 #videos .group-head { margin: 40px 0 16px; }
 .vcard { cursor: pointer; }

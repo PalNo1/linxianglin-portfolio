@@ -324,5 +324,7 @@ window.I18N = {
  "品牌联动、带货信息流和自孵化达人号三类内容，数据为上线后自然流或投放实绩。": "Brand films, shoppable ads and creator-account videos, with the numbers they actually got.",
  "所有视频点开即可在线播放。（低画质高速预览）": "Click any card to play. (Low-resolution preview for faster loading)",
  "以上为部分合作品牌；奥飞/网易/娇兰任职期间联动品牌方180+，积累了多品类品牌资源。": "A selection. At Alpha, NetEase and Gialen I worked with 180+ brands across categories.",
- "Seedance · Flux · Midjourney · 剪映": "Seedance · Flux · Midjourney · CapCut"
+ "Seedance · Flux · Midjourney · 剪映": "Seedance · Flux · Midjourney · CapCut",
+ "所有视频点开即可在线播放（低画质高速预览）": "Click any card to play (low-resolution preview for faster loading)",
+ "低画质高速预览": "Low-resolution preview"
 };
