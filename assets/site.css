@@ -138,11 +138,12 @@ p { margin: 0; }
 .vgrid.works .vcard.short.crop-top .thumb img { object-fit: cover; object-position: center 86%; }
 .vgrid.works .vcard.short.crop-bottom .thumb img { object-fit: cover; object-position: center top; }
 #aigc .sec-head { margin-bottom: 0; }
-.preview-note { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 128px; margin: 0; color: var(--night-ink); font-size: 22px; font-weight: 700; letter-spacing: .12em; animation: preview-bob 2.6s ease-in-out infinite; }
+.preview-note { display: flex; align-items: center; justify-content: center; gap: 14px; width: min(320px, 100%); margin: 0 auto 0 0; min-height: 128px; color: var(--night-ink); font-size: 22px; font-weight: 700; letter-spacing: .12em; animation: preview-bob 2.6s ease-in-out infinite; }
 .preview-note i { position: relative; width: 16px; height: 26px; flex: none; }
 .preview-note i::before { content: ""; position: absolute; left: 7px; top: 0; width: 1.5px; height: 14px; background: #F07A62; }
 .preview-note i::after { content: ""; position: absolute; left: 3px; top: 11px; width: 9px; height: 9px; border-right: 1.5px solid #F07A62; border-bottom: 1.5px solid #F07A62; transform: rotate(45deg); }
 @keyframes preview-bob { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
+html[lang="en"] .preview-note { width: min(440px, 100%); letter-spacing: .04em; }
 html[lang="en"] .timeline ul li { white-space: normal; }
 #videos .group-head { margin: 40px 0 16px; }
 .vcard { cursor: pointer; }
