@@ -54,6 +54,7 @@ window.I18N = {
  "剧情类 AI 视频最难的是人物和铠甲在不同景别里保持一致。我先锁定角色定妆和铠甲细节，再按镜头拆分逐条生成，最后统一调色剪辑。这套「脚本 — 分镜 — 成片」流程也是我在奥飞给团队订立的 AIGC 工作流。": "The hard part is keeping the boy and the armor consistent across shot sizes. I locked the look first, generated shot by shot, then graded and cut. This script-to-board-to-film flow is the AIGC workflow I set up for the team at Alpha.",
  "AIGC · AI 漫剧 · App 付费内容": "AIGC · AI motion comic · paid in-app",
  "AI 漫剧 · 付费篇": "AI motion comic · paid episode",
+ "漫剧单集 · 上架 App 付费内容": "One episode, sold in-app",
  "漫剧单集 · 上架 App 付费内容（网站展示前 100 秒节选）": "One episode, sold in-app (first 100 seconds shown here)",
  "剧本改编、角色设定、分镜、AI 出图与动态化、剪辑配音": "Adaptation, character design, boards, AI stills and motion, edit and voice",
  "AI 漫剧 / 动态漫": "AI motion comic",
@@ -341,5 +342,7 @@ window.I18N = {
  "以上为部分合作品牌；奥飞/网易/娇兰任职期间联动品牌方180+，积累了多品类品牌资源。": "A selection. At Alpha, NetEase and Gialen I worked with 180+ brands across categories.",
  "Seedance · Flux · Midjourney · 剪映": "Seedance · Flux · Midjourney · CapCut",
  "所有视频点开即可在线播放（低画质高速预览）": "Click any card to play (low-resolution preview for faster loading)",
+ "点击播放": "Play",
+ "所有视频点开即可在线播放": "Click any card to play",
  "低画质高速预览": "Low-resolution preview"
 };

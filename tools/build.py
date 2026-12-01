@@ -8,7 +8,7 @@ PHONE = "19988206378"
 e = html.escape
 
 # 视频清单：编号、标题、数据、单位、说明。编号对应网盘原文件名前缀。
-EXCERPT = {"B6", "C4", "D7"}
+EXCERPT = set()
 VIDEOS = {
     "A1": ("率土之滨 × 网易春风", "156w", "播放", "游戏 IP × 品牌联动短片"),
     "A2": ("娇兰佳人 × 东风启辰", "12w", "播放", "美妆 × 汽车异业合作"),
@@ -64,7 +64,7 @@ def vcard(code, group):
     land = " land" if MEDIA[code]["w"] > MEDIA[code]["h"] else ""
     short = {"C1": " short crop-top", "C5": " short crop-bottom"}.get(code, "")
     ex = " · 节选" if code in EXCERPT else ""
-    return f'''<div class="vcard{land}{short}" data-lb="{group}" data-video="media/{c}.mp4?v=2" data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
+    return f'''<div class="vcard{land}{short}" data-lb="{group}" data-video="media/{c}.mp4?v=3" data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
   <div class="thumb"><img loading="lazy" src="img/v/{c}.jpg" alt="{e(t)}"><span class="dur">{dur(code)}{ex}</span><i class="pi"></i><b class="badge">{e(num)}<small>{e(unit)}</small></b></div>
   <h4>{e(t)}</h4><p>{e(note)}</p>
 </div>'''
@@ -78,7 +78,7 @@ def vgrid(codes, group, cls=""):
 def case_video(code, label="播放成片"):
     c = code.lower()
     t = VIDEOS[code][0]
-    return f'''<div class="video" style="--ar:{ar(code)}" data-video="media/{c}.mp4?v=2">
+    return f'''<div class="video" style="--ar:{ar(code)}" data-video="media/{c}.mp4?v=3">
           <button class="play" aria-label="播放{e(t)}"><img src="img/v/{c}.jpg" alt=""><span>{label}</span></button>
         </div>'''
 
@@ -134,7 +134,7 @@ aigc_cases = "".join([
          [("我负责", "选题、脚本、分镜、生成与剪辑"), ("类型", "IP 官号短片"), ("工具", TOOLS_AI)],
          ["铠甲勇士官号上的一支 AI 短片。从选题、脚本、分镜到生成和剪辑独立完成，上线后拿到 366w 播放。"],
          facts=[("366w", "播放"), ("33s", "片长")]),
-    case("04", "B6", "AIGC · AI 漫剧 · App 付费内容", "AI 漫剧 · 付费篇", "漫剧单集 · 上架 App 付费内容（网站展示前 100 秒节选）",
+    case("04", "B6", "AIGC · AI 漫剧 · App 付费内容", "AI 漫剧 · 付费篇", "漫剧单集 · 上架 App 付费内容",
          [("我负责", "剧本改编、角色设定、分镜、AI 出图与动态化、剪辑配音"), ("类型", "AI 漫剧 / 动态漫"), ("工具", TOOLS_AI)],
          ["面向 App 付费栏目的 AI 漫剧：白发女主的人设、服装和五官要贯穿整集不跑偏，对话框和字幕按漫剧阅读节奏排版。",
           "这是我从「做 IP 短视频」走向「做 AI 漫剧导演」的作品，也是目前最想继续深入的方向：剧本拆镜、角色资产锁定、批量镜头把关和成片节奏都能独立跑通。"]),
@@ -241,7 +241,7 @@ PAGE = f'''<!doctype html>
       <h2>AI 短片 · 短剧 · 漫剧</h2>
       <p class="sec-sub">在奥飞和网易期间用 AI 做的 IP 内容与品牌商单，AI 广告和剧情片累计曝光 4500W+，<br>带来直接广告收益 40W+。以下作品从选题、脚本、分镜到生成与剪辑均由我独立完成。</p>
     </div>
-    <p class="preview-note"><i aria-hidden="true"></i>低画质高速预览</p>
+    <p class="preview-note"><i aria-hidden="true"></i>点击播放</p>
     </div>
     {aigc_cases}
     <div class="wrap">
@@ -280,7 +280,7 @@ PAGE = f'''<!doctype html>
   <div class="sec-head">
     <p class="kicker">Selected Videos</p>
     <h2>独立制作视频作品</h2>
-    <p class="sec-sub">品牌联动、带货信息流和自孵化达人号三类内容，数据为上线后自然流或投放实绩。<br>所有视频点开即可在线播放（低画质高速预览）</p>
+    <p class="sec-sub">品牌联动、带货信息流和自孵化达人号三类内容，数据为上线后自然流或投放实绩。<br>所有视频点开即可在线播放</p>
   </div>
   <div class="group-head"><h3>品牌联动 · IP 官号</h3><p>游戏 / 汽车 / 快消 / 文博跨界合作与官号栏目</p></div>
   {vgrid(["A1", "A3", "A7", "A8", "A4", "A2", "A6", "A9"], "brand-v", "works")}
@@ -288,7 +288,6 @@ PAGE = f'''<!doctype html>
   {vgrid(["C2", "C3", "C7", "C8", "C4", "C1", "C5"], "sale-v", "works")}
   <div class="group-head"><h3>达人 · 素人号矩阵</h3><p>自孵化的素人号、cos 号、营销号与美业号</p></div>
   {vgrid(["D2", "D7", "D1", "D3", "D5", "D6", "D4", "D9", "D10", "D11"], "kol-v", "works")}
-  <p class="fine">标注「节选」的视频只展示前 100 秒。</p>
 </section>
 
 <!-- 账号运营 -->
@@ -420,7 +419,7 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=6"></script>
+<script src="assets/i18n.js?v=7"></script>
 <script src="assets/app.js?v=4"></script>
 </body>
 </html>
