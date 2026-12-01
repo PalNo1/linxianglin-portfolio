@@ -146,10 +146,14 @@ hero_slides = [
     ("ai-1", "铠甲勇士 AI 短剧 · 封面"),
 ]
 hs_imgs = "\n".join(
-    f'<img class="hs-img{" active" if i == 0 else ""}" src="img/{s}.jpg" alt="{e(c)}"{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}>'
+    '<img class="hs-img{active}" src="img/{src}.jpg" alt="{alt}"{extra}>'.format(
+        active=" active" if i == 0 else "", src=s, alt=e(c),
+        extra=' fetchpriority="high"' if i == 0 else ' loading="lazy"')
     for i, (s, c) in enumerate(hero_slides))
 hs_dots = "\n".join(
-    f'<button{" class=\"active\"" if i == 0 else ""} type="button" aria-label="第 {i + 1} 张"></button>' for i in range(len(hero_slides)))
+    '<button{cls} type="button" aria-label="第 {n} 张"></button>'.format(
+        cls=' class="active"' if i == 0 else "", n=i + 1)
+    for i in range(len(hero_slides)))
 
 accounts = [
     ("acc-kjys-ks", "快手 · 铠甲勇士", "715.7W+", "粉丝", "奥飞头部 IP 官号，快手号 1862346670"),
@@ -178,7 +182,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 </head>
 <body>
 
@@ -321,7 +325,7 @@ PAGE = f'''<!doctype html>
       <div class="sec-head">
         <p class="kicker">Brand Partnership</p>
         <h2>200+ 品牌商业化合作</h2>
-        <p class="sec-sub">覆盖快消、3C、汽车、美妆、文旅、食品、家居等行业。合作形式包括品牌定制内容、IP 联名授权联动、线上线下整合传播。在奥飞期间 IP 授权品牌方 5 家、广告商单 ¥220W+，带动玩具销售 GMV ¥490W+。</p>
+        <p class="sec-sub">覆盖快消、3C、汽车、美妆、文旅、食品、家居等行业。合作形式包括品牌定制内容、IP 联名授权联动、线上线下整合传播。</p>
       </div>
       <div class="brand-list">{"".join(f"<span>{e(b)}</span>" for b in brands)}</div>
       <p class="brand-note">以上为部分合作品牌；奥飞/网易/娇兰任职期间联动品牌方180+，积累了多品类品牌资源。</p>
@@ -416,7 +420,7 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=5"></script>
+<script src="assets/i18n.js?v=6"></script>
 <script src="assets/app.js?v=4"></script>
 </body>
 </html>

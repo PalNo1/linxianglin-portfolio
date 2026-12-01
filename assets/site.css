@@ -206,11 +206,13 @@ html[lang="en"] .timeline ul li { white-space: normal; }
 
 /* 品牌墙 */
 .brands { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); gap: 36px 48px; align-items: start; }
-.brands .sec-head { margin-bottom: 8px; }
+.brands .sec-head { margin-bottom: 4px; max-width: none; }
+.brands .sec-head h2 { font-size: clamp(34px, 4.2vw, 48px); }
+.brands .sec-sub { margin-top: 16px; font-size: 18px; line-height: 1.85; }
 .logo-wall { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; cursor: zoom-in; }
-.brand-list { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 18px; }
-.brand-list span { font-size: 13px; color: var(--ink-2); padding: 3px 12px; border-radius: 99px; background: var(--paper-2); }
-.brand-note { margin-top: 22px; font-size: 14px; color: var(--ink-2); }
+.brand-list { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 22px; }
+.brand-list span { font-size: 15px; color: var(--ink-2); padding: 6px 14px; border-radius: 99px; background: var(--paper-2); }
+.brand-note { margin-top: 22px; font-size: 16px; line-height: 1.75; color: var(--ink-2); }
 
 /* 经历 */
 .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }

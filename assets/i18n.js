@@ -199,7 +199,7 @@ window.I18N = {
  "单条最高评论": "Most comments on one video",
  "B站系列内容播放": "Bilibili series views",
  "200+ 品牌商业化合作": "200+ brand collaborations",
- "覆盖快消、3C、汽车、美妆、文旅、食品、家居等行业。合作形式包括品牌定制内容、IP 联名授权联动、线上线下整合传播。在奥飞期间 IP 授权品牌方 5 家、广告商单 ¥220W+，带动玩具销售 GMV ¥490W+。": "FMCG, 3C, auto, beauty, travel, food and home. Custom films, IP licensing and online-offline campaigns. At Alpha: 5 licensees, ¥2.2M+ in ad work, and ¥4.9M in toy GMV.",
+ "覆盖快消、3C、汽车、美妆、文旅、食品、家居等行业。合作形式包括品牌定制内容、IP 联名授权联动、线上线下整合传播。": "FMCG, 3C, auto, beauty, travel, food and home. Custom films, IP licensing, and online-offline campaigns.",
  "以上为部分合作品牌；娇兰佳人期间联动品牌方 120+，积累了多品类品牌资源。": "A selection. At Gialen I worked with 120+ brands across categories.",
  "案例一览": "Selected campaigns",
  "点击查看大图": "Click to enlarge",
