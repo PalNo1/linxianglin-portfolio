@@ -64,7 +64,7 @@ def vcard(code, group):
     land = " land" if MEDIA[code]["w"] > MEDIA[code]["h"] else ""
     short = {"C1": " short crop-top", "C5": " short crop-bottom"}.get(code, "")
     ex = " · 节选" if code in EXCERPT else ""
-    return f'''<div class="vcard{land}{short}" data-lb="{group}" data-video="media/{c}.mp4" data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
+    return f'''<div class="vcard{land}{short}" data-lb="{group}" data-video="media/{c}.mp4?v=2" data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
   <div class="thumb"><img loading="lazy" src="img/v/{c}.jpg" alt="{e(t)}"><span class="dur">{dur(code)}{ex}</span><i class="pi"></i><b class="badge">{e(num)}<small>{e(unit)}</small></b></div>
   <h4>{e(t)}</h4><p>{e(note)}</p>
 </div>'''
@@ -78,7 +78,7 @@ def vgrid(codes, group, cls=""):
 def case_video(code, label="播放成片"):
     c = code.lower()
     t = VIDEOS[code][0]
-    return f'''<div class="video" style="--ar:{ar(code)}" data-video="media/{c}.mp4">
+    return f'''<div class="video" style="--ar:{ar(code)}" data-video="media/{c}.mp4?v=2">
           <button class="play" aria-label="播放{e(t)}"><img src="img/v/{c}.jpg" alt=""><span>{label}</span></button>
         </div>'''
 
@@ -130,11 +130,10 @@ aigc_cases = "".join([
          ["10 秒的小片：一台折叠屏手机在星空里缓缓展开，屏幕里是满月和铠甲战士的剪影，战士一步踏出屏幕，最后定格在巨大的满月前。画面做成电影感横屏，粉丝截图就能当壁纸。",
           "时长短、记忆点集中，上线后拿到 427w 播放、32.6w 点赞、1.7w 评论。"],
          facts=[("427w", "播放"), ("32.6w", "点赞"), ("1.7w", "评论")]),
-    case("03", "B5", "AIGC · 剧情短剧 · 抖音 @铠甲勇士", "铠甲勇士 AI 短剧", "剧情短剧 · 526w 播放",
-         [("我负责", "剧本、分镜、角色一致性、AI 生成、剪辑"), ("类型", "IP 剧情向短剧"), ("工具", TOOLS_AI)],
-         ["地下停车场里，小男孩和铠甲战士相遇。用 AI 把「普通人遇到英雄」的剧情压进 40 多秒，配合字幕节奏做出情绪起伏。",
-          "剧情类 AI 视频最难的是人物和铠甲在不同景别里保持一致。我先锁定角色定妆和铠甲细节，再按镜头拆分逐条生成，最后统一调色剪辑。这套「脚本 — 分镜 — 成片」流程也是我在奥飞给团队订立的 AIGC 工作流。"],
-         facts=[("526w", "播放"), ("44s", "片长")]),
+    case("03", "B1", "AIGC · IP 短片 · 抖音 @铠甲勇士", "铠甲勇士 AI 短片 · 乐队", "AI 短片 · 366w 播放",
+         [("我负责", "选题、脚本、分镜、生成与剪辑"), ("类型", "IP 官号短片"), ("工具", TOOLS_AI)],
+         ["铠甲勇士官号上的一支 AI 短片。从选题、脚本、分镜到生成和剪辑独立完成，上线后拿到 366w 播放。"],
+         facts=[("366w", "播放"), ("33s", "片长")]),
     case("04", "B6", "AIGC · AI 漫剧 · App 付费内容", "AI 漫剧 · 付费篇", "漫剧单集 · 上架 App 付费内容（网站展示前 100 秒节选）",
          [("我负责", "剧本改编、角色设定、分镜、AI 出图与动态化、剪辑配音"), ("类型", "AI 漫剧 / 动态漫"), ("工具", TOOLS_AI)],
          ["面向 App 付费栏目的 AI 漫剧：白发女主的人设、服装和五官要贯穿整集不跑偏，对话框和字幕按漫剧阅读节奏排版。",
@@ -243,7 +242,7 @@ PAGE = f'''<!doctype html>
     {aigc_cases}
     <div class="wrap">
       <div class="group-head"><h3>更多 AIGC 作品</h3><p>点击卡片播放</p></div>
-      {vgrid(["B1", "B2", "B7"], "aigc-more", "inline")}
+      {vgrid(["B5", "B2", "B7"], "aigc-more", "inline")}
     </div>
   </section>
 </div>
@@ -417,7 +416,7 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=4"></script>
+<script src="assets/i18n.js?v=5"></script>
 <script src="assets/app.js?v=4"></script>
 </body>
 </html>

@@ -37,15 +37,21 @@ for code, seg in POSTER_AT.items():
     w, h, dur = probe(src)
     mbps = os.path.getsize(src) * 8 / dur / 1e6
     if not os.path.exists(dst):
-        if min(w, h) > 720 or mbps > 3:
-            vf = "scale=-2:720" if w > h else "scale=720:-2"
-            subprocess.run([
-                "ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", vf,
-                "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-maxrate", "2500k", "-bufsize", "5000k",
-                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", dst,
-            ], check=True)
+        # 原片来自切片拼接，时间戳不均匀，手机上播几秒就会音画漂移。
+        # 统一重打成恒定 24 帧、音画都从 0 开始，不再直接拷贝。
+        if w >= h:
+            vf = "scale=-2:720:flags=lanczos,fps=24,setpts=PTS-STARTPTS" if h > 720 else "scale=trunc(iw/2)*2:trunc(ih/2)*2,fps=24,setpts=PTS-STARTPTS"
         else:
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-c", "copy", "-movflags", "+faststart", dst], check=True)
+            vf = "scale=720:-2:flags=lanczos,fps=24,setpts=PTS-STARTPTS" if w > 720 else "scale=trunc(iw/2)*2:trunc(ih/2)*2,fps=24,setpts=PTS-STARTPTS"
+        subprocess.run([
+            "ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", vf,
+            "-af", "aresample=async=1:first_pts=0,asetpts=PTS-STARTPTS",
+            "-fps_mode", "cfr", "-c:v", "libx264", "-preset", "veryfast", "-profile:v", "high",
+            "-bf", "0", "-g", "48", "-b:v", "900k", "-maxrate", "1300k", "-bufsize", "1800k",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+            "-shortest", "-muxdelay", "0", "-muxpreload", "0", "-avoid_negative_ts", "make_zero",
+            "-movflags", "+faststart", "-video_track_timescale", "12288", "-use_editlist", "0", dst,
+        ], check=True)
     t = dur * (seg - 0.5) / 5
     pst = os.path.join(POSTER, f"{code.lower()}.jpg")
     vf = "scale=-2:540" if w > h else "scale=540:-2"
