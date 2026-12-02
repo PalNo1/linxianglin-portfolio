@@ -151,37 +151,54 @@
     return wrap;
   }
 
-  /* ---------- 首屏竖屏轮播：后层虚化反向慢移，前层叠牌随鼠标放大，拖动可拨，点开播放 ---------- */
+  /* ---------- 首屏左右轮播 + 第二屏轨道 ---------- */
   let syncHeroCap = () => {};
-  const reel = $('.reel');
-  if (reel) {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const front = $('.reel-row', reel);
-    const cards = $$('.rcard', front);
-    cards.forEach((el) => {
-      const copy = el.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      copy.tabIndex = -1;
-      front.append(copy);
+  const hs = $('.hero-slider');
+  if (hs) {
+    const imgs = $$('.hs-img', hs), dots = $$('.hs-dots button', hs), capEl = $('.hs-cap', hs);
+    heroImgs = imgs;
+    let hi = 0, timer = null, capTimer = null;
+    const go = (n) => {
+      const ni = (n + imgs.length) % imgs.length;
+      if (ni === hi) return;
+      imgs[hi].classList.remove('active'); dots[hi].classList.remove('active');
+      hi = ni;
+      imgs[hi].classList.add('active'); dots[hi].classList.add('active');
+      clearTimeout(capTimer); capEl.classList.add('fading');
+      capTimer = setTimeout(() => { capEl.textContent = imgs[hi].alt; capEl.classList.remove('fading'); }, 220);
+    };
+    syncHeroCap = () => { capEl.textContent = imgs[hi].alt; capEl.classList.remove('fading'); };
+    const start = () => { clearInterval(timer); timer = setInterval(() => go(hi + 1), 4500); };
+    const stop = () => clearInterval(timer);
+    $('.hs-prev', hs).addEventListener('click', (e) => { e.stopPropagation(); go(hi - 1); start(); });
+    $('.hs-next', hs).addEventListener('click', (e) => { e.stopPropagation(); go(hi + 1); start(); });
+    dots.forEach((d, i) => d.addEventListener('click', () => { go(i); start(); }));
+    hs.addEventListener('mouseenter', stop); hs.addEventListener('mouseleave', start);
+    const st = $('.hero-stage', hs);
+    let sx = null, swiped = false;
+    st.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { sx = e.touches[0].clientX; swiped = false; stop(); } }, { passive: true });
+    st.addEventListener('touchend', (e) => {
+      if (sx == null) return;
+      const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 36) { swiped = true; go(hi + (dx < 0 ? 1 : -1)); }
+      start();
+    }, { passive: true });
+    st.addEventListener('click', () => {
+      if (swiped) { swiped = false; return; }
+      currentEls = null;
+      heroImgs = imgs;
+      openLB(imgs.map((im) => ({ src: im.src, caption: im.alt })), hi);
     });
-    const back = $('.reel-back', reel);
-    const backRow = document.createElement('div');
-    backRow.className = 'reel-row';
-    const paintBack = () => cards.forEach((el) => {
-      const ghost = document.createElement('div');
-      ghost.className = 'rcard';
-      const im = document.createElement('img');
-      const src = $('img', el);
-      im.src = src ? src.getAttribute('src') : '';
-      im.alt = '';
-      im.decoding = 'async';
-      ghost.append(im);
-      backRow.append(ghost);
-    });
-    paintBack();
-    paintBack();
-    back.append(backRow);
+    start();
+  }
 
+  const stageEl = $('.showcase-stage');
+  const deck = stageEl ? $('.fan-deck', stageEl) : null;
+  if (stageEl && deck) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    const cards = $$('.fan-card', deck);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const reelItems = () => cards.map((el) => {
       const img = $('img', el);
       return {
@@ -192,143 +209,201 @@
       };
     });
     const openCard = (card) => {
-      const i = cards.findIndex((el) => el.dataset.video === card.dataset.video);
+      const i = cards.indexOf(card);
       currentEls = cards;
       heroImgs = [];
       openLB(reelItems(), i < 0 ? 0 : i);
     };
 
-    // 前排卡片互相叠压，离焦点（鼠标或画面中线）越近越大越靠前，两侧向内微转，像一副摊开的牌。
-    const all = $$('.rcard', front);
-    const ghosts = $$('.rcard', backRow);
-    const cursor = $('.reel-cursor', reel);
-    const n = cards.length;
-    let geo = [];
-    let period = 0;
-    let periodB = 0;
-    const measure = () => {
-      geo = all.map((el) => ({ el, left: el.offsetLeft, w: el.offsetWidth }));
-      period = all.length > n ? all[n].offsetLeft - all[0].offsetLeft : 0;
-      periodB = ghosts.length > n ? ghosts[n].offsetLeft - ghosts[0].offsetLeft : 0;
-    };
-    measure();
-    addEventListener('resize', measure);
-    addEventListener('load', measure);
-
-    let x = 0;
-    let bx = 0;
-    let vel = 0;
-    let fx = reel.clientWidth / 2;
-    let px = null;
-    let keyCard = null;
-    let dragging = false;
-    let moved = 0;
-    let lastX = 0;
-    let last = performance.now();
-    const cruise = 34;
-    const wrap = (value, span) => {
-      if (!span) return value;
-      let v = value;
-      while (v <= -span) v += span;
-      while (v > 0) v -= span;
-      return v;
-    };
-    const frame = (now) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const W = reel.clientWidth;
-      const target = reduce || dragging ? 0 : (px == null && !keyCard ? cruise : cruise * 0.28);
-      vel += (target - vel) * Math.min(1, dt * 3);
-      x -= vel * dt;
-      bx += vel * 0.55 * dt;
-      x = wrap(x, period);
-      bx = wrap(bx, periodB);
-      front.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
-      backRow.style.transform = 'translate3d(' + bx.toFixed(2) + 'px,0,0)';
-
-      let goal = W / 2;
-      if (keyCard) {
-        const g = geo.find((it) => it.el === keyCard);
-        if (g) goal = g.left + g.w / 2 + x;
-      } else if (px != null) goal = px;
-      fx += (goal - fx) * Math.min(1, dt * (reduce ? 60 : 9));
-
-      for (let i = 0; i < geo.length; i++) {
-        const g = geo[i];
-        const c = g.left + g.w / 2 + x;
-        if (c < -g.w * 2 || c > W + g.w * 2) continue;
-        const d = (c - fx) / g.w;
-        const a = Math.abs(d);
-        const t = Math.max(0, 1 - a / 2.6);
-        const s = 0.8 + 0.38 * t * t;
-        const rot = Math.max(-24, Math.min(24, -d * 10));
-        const lift = -12 * t * t;
-        g.el.style.transform = 'translate3d(0,' + lift.toFixed(1) + 'px,0) rotateY(' + rot.toFixed(2) + 'deg) scale(' + s.toFixed(3) + ')';
-        g.el.style.zIndex = String(1000 - Math.round(a * 10));
-        g.el.style.setProperty('--dim', Math.min(0.5, a * 0.11).toFixed(3));
-      }
-      requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
-
-    const moveCursor = (e, over) => {
-      const r = reel.getBoundingClientRect();
-      const s = dragging ? 0.5 : (over ? 1 : 0.55);
-      cursor.style.transform = 'translate3d(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px,0) scale(' + s + ')';
-    };
-    reel.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const r = reel.getBoundingClientRect();
-      px = e.clientX - r.left;
-      keyCard = null;
-      reel.classList.add('hover');
-      moveCursor(e, !!e.target.closest('.rcard'));
-    });
-    reel.addEventListener('pointerleave', () => { px = null; dragging = false; reel.classList.remove('hover'); });
-    reel.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      x -= e.deltaX;
-      bx += e.deltaX * 0.4;
-    }, { passive: false });
-    front.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      dragging = true;
-      moved = 0;
-      lastX = e.clientX;
-      front.setPointerCapture(e.pointerId);
-    });
-    front.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      moved += Math.abs(dx);
-      x += dx;
-      bx -= dx * 0.4;
-    });
-    front.addEventListener('pointerup', () => { dragging = false; });
-    front.addEventListener('pointercancel', () => { dragging = false; });
-    cards.forEach((card) => {
-      card.addEventListener('focus', () => {
-        keyCard = card;
-        reel.scrollLeft = 0;
-        front.parentElement.scrollLeft = 0;
-        const g = geo.find((it) => it.el === card);
-        if (g) x = wrap(reel.clientWidth / 2 - g.left - g.w / 2, period);
+    if (!coarse && !reduce) {
+      cards.forEach((card) => {
+        const inner = $('.fan-card-inner', card);
+        if (!inner) return;
+        card.addEventListener('pointermove', (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          inner.style.setProperty('--fan-rx', ((0.5 - y) * 5).toFixed(2) + 'deg');
+          inner.style.setProperty('--fan-ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
+          inner.style.setProperty('--fan-mx', (x * 100).toFixed(1) + '%');
+          inner.style.setProperty('--fan-my', (y * 100).toFixed(1) + '%');
+        }, { passive: true });
+        card.addEventListener('pointerleave', () => {
+          inner.style.setProperty('--fan-rx', '0deg');
+          inner.style.setProperty('--fan-ry', '0deg');
+        });
       });
-      card.addEventListener('blur', () => { if (keyCard === card) keyCard = null; });
+    }
+
+    const options = { tilt: (10 * Math.PI) / 180, roll: 0, distance: 3.2, speed: 1.2, haze: 0.34, aperture: 0.75, introDuration: 1600 };
+    const offsets = cards.map((_, index) => (index / cards.length) * Math.PI * 2);
+    const depthAtCos = (cos) => (options.distance - 1) / (options.distance - cos);
+    const farDepth = depthAtCos(-Math.abs(Math.min(...offsets.map((offset) => Math.cos(offset)))));
+    stageEl.classList.add('is-orbit');
+    const state = { rotation: 0, fling: 0, speedFactor: 1, intro: reduce ? 1 : 0, introStart: 0, raf: 0, last: 0, hovering: false, hovered: null, drag: null, suppressClick: false };
+    const layout = { offsetX: 0, offsetY: 0, radius: 0, cardWidth: 0 };
+
+    const measure = () => {
+      const stageRect = stageEl.getBoundingClientRect();
+      const deckRect = deck.getBoundingClientRect();
+      const width = stageRect.width;
+      const height = Math.max(deckRect.height, 320);
+      const sinTilt = Math.sin(options.tilt);
+      let cardWidth = clamp(width * 0.26, 120, 320);
+      let radius = width * 0.58;
+      let cardHeight = cardWidth / 0.71;
+      let reachX = 0, lowY = 0, highY = 0;
+      const samples = 96;
+      for (let s = 0; s < samples; s += 1) {
+        const spin = (s / samples) * Math.PI * 2;
+        offsets.forEach((offset) => {
+          const angle = spin + offset;
+          const cos = Math.cos(angle);
+          const depth = depthAtCos(cos);
+          const x = Math.sin(angle) * radius * depth;
+          const y = cos * radius * sinTilt * depth;
+          reachX = Math.max(reachX, Math.abs(x) + (cardWidth / 2) * depth);
+          lowY = Math.min(lowY, y - (cardHeight / 2) * depth);
+          highY = Math.max(highY, y + (cardHeight / 2) * depth);
+        });
+      }
+      const fit = Math.min(1, (width * 0.96) / (2 * reachX), (height * 0.94) / (highY - lowY));
+      radius *= fit; cardWidth *= fit; cardHeight *= fit;
+      layout.radius = radius;
+      layout.cardWidth = cardWidth;
+      layout.offsetX = stageRect.left - deckRect.left + width / 2 - deckRect.width / 2;
+      layout.offsetY = stageRect.top - deckRect.top + height / 2 - deckRect.height / 2 - ((lowY + highY) / 2) * fit;
+      cards.forEach((card) => { card.style.width = cardWidth.toFixed(1) + 'px'; });
+    };
+
+    const render = () => {
+      const opened = 1 - Math.pow(1 - state.intro, 3);
+      const spread = 0.18 + 0.82 * opened;
+      const radius = layout.radius * spread;
+      const sinTilt = Math.sin(options.tilt);
+      const cosRoll = Math.cos(options.roll);
+      const sinRoll = Math.sin(options.roll);
+      cards.forEach((card, index) => {
+        const angle = state.rotation + offsets[index] * spread;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        const depth = Math.max((options.distance - 1) / (options.distance - cos * spread), 0.2);
+        const depthT = clamp((depth - farDepth) / (1 - farDepth), 0, 1);
+        const hovered = card === state.hovered;
+        const x = sin * radius * depth;
+        const y = cos * radius * sinTilt * depth;
+        const screenX = x * cosRoll - y * sinRoll;
+        const screenY = x * sinRoll + y * cosRoll;
+        const blur = options.aperture * 8 * Math.pow(1 - depthT, 1.7);
+        const opacity = hovered ? 1 : 1 - options.haze * (1 - depthT);
+        card.style.transform = 'translate(calc(-50% + ' + (screenX + layout.offsetX).toFixed(2) + 'px), calc(-50% + ' + (screenY + layout.offsetY).toFixed(2) + 'px)) scale(' + (depth * (hovered ? 1.05 : 1)).toFixed(4) + ')';
+        card.style.zIndex = String(Math.round(depth * 100) + (hovered ? 200 : 0));
+        card.style.opacity = opacity.toFixed(3);
+        card.style.filter = blur > 0.2 && !hovered ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+      });
+    };
+
+    const startLoop = () => {
+      if (state.raf || reduce) return;
+      state.last = 0;
+      state.raf = requestAnimationFrame(tick);
+    };
+    const stopLoop = () => { cancelAnimationFrame(state.raf); state.raf = 0; };
+    function tick(now) {
+      if (!state.last) state.last = now;
+      const dt = Math.min((now - state.last) / 1000, 0.05);
+      state.last = now;
+      if (state.intro < 1 && state.introStart) state.intro = clamp((now - state.introStart) / options.introDuration, 0, 1);
+      const speedTarget = state.hovering || state.drag ? 0 : 1;
+      state.speedFactor += (speedTarget - state.speedFactor) * Math.min(1, dt * 6);
+      state.rotation += ((options.speed / 60) * Math.PI * 2 * state.speedFactor + state.fling) * dt;
+      state.fling *= Math.pow(0.92, dt * 60);
+      render();
+      state.raf = requestAnimationFrame(tick);
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener('pointerenter', () => { state.hovered = card; });
+      card.addEventListener('pointerleave', () => { if (state.hovered === card) state.hovered = null; });
     });
-    front.addEventListener('click', (e) => {
-      const card = e.target.closest('.rcard');
-      if (!card) return;
-      if (moved > 8) { moved = 0; return; }
-      openCard(card);
+    deck.addEventListener('pointerenter', () => { state.hovering = true; });
+    deck.addEventListener('pointerleave', () => { state.hovering = false; });
+    deck.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      state.suppressClick = false;
+      state.drag = { startX: event.clientX, lastX: event.clientX, lastMove: performance.now(), moved: false, velocity: 0 };
     });
-    cards.forEach((card) => card.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      e.preventDefault();
-      openCard(card);
-    }));
+    addEventListener('pointermove', (event) => {
+      if (!state.drag) return;
+      const dx = event.clientX - state.drag.lastX;
+      state.drag.lastX = event.clientX;
+      if (Math.abs(event.clientX - state.drag.startX) > 6) state.drag.moved = true;
+      if (!state.drag.moved) return;
+      const arm = Math.max(layout.radius, 120);
+      state.rotation += dx / arm;
+      const now = performance.now();
+      const dt = Math.max(now - state.drag.lastMove, 8) / 1000;
+      state.drag.velocity = dx / arm / dt;
+      state.drag.lastMove = now;
+    }, { passive: true });
+    const endDrag = () => {
+      if (!state.drag) return;
+      if (state.drag.moved) { state.fling = clamp(state.drag.velocity, -5, 5); state.suppressClick = true; }
+      state.drag = null;
+    };
+    addEventListener('pointerup', endDrag);
+    addEventListener('pointercancel', endDrag);
+    deck.addEventListener('click', (event) => {
+      if (state.suppressClick) { state.suppressClick = false; event.preventDefault(); event.stopPropagation(); return; }
+      const card = event.target.closest('.fan-card');
+      if (card) openCard(card);
+    }, true);
+    let resizeFrame = 0;
+    addEventListener('resize', () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => { measure(); render(); });
+    });
+    measure();
+    render();
+    requestAnimationFrame(() => { measure(); render(); });
+    if (!reduce && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { if (!state.introStart) state.introStart = performance.now(); startLoop(); }
+          else stopLoop();
+        });
+      }, { threshold: 0.15 });
+      observer.observe(stageEl);
+    } else if (!reduce) {
+      state.introStart = performance.now();
+      startLoop();
+    }
+  }
+
+  const cursor = $('.cursor');
+  if (cursor && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const label = $('span', cursor);
+    let currentX = innerWidth / 2, currentY = innerHeight / 2, targetX = currentX, targetY = currentY;
+    addEventListener('pointermove', (event) => { targetX = event.clientX; targetY = event.clientY; }, { passive: true });
+    const move = () => {
+      currentX += (targetX - currentX) * 0.17;
+      currentY += (targetY - currentY) * 0.17;
+      cursor.style.left = currentX + 'px';
+      cursor.style.top = currentY + 'px';
+      requestAnimationFrame(move);
+    };
+    move();
+    document.addEventListener('pointerover', (event) => {
+      const target = event.target.closest && event.target.closest('[data-cursor]');
+      if (!target) return;
+      label.textContent = target.dataset.cursor || 'PLAY';
+      cursor.classList.add('is-active');
+    });
+    document.addEventListener('pointerout', (event) => {
+      const target = event.target.closest && event.target.closest('[data-cursor]');
+      if (!target || target.contains(event.relatedTarget)) return;
+      cursor.classList.remove('is-active');
+    });
   }
 
   /* ---------- 复制联系方式 ---------- */

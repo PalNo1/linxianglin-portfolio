@@ -157,21 +157,44 @@ PORTRAIT = ["B4", "B5", "B1", "B2", "B6", "B7", "A4", "A9", "A6", "A2",
             "D1", "D3", "D5", "C5", "C1", "D4", "D6", "D9", "D10", "D11"]
 
 
-def reel_card(code):
+FAN_TAG = {"A": "BRAND FILM", "B": "AI FILM", "C": "FEED AD", "D": "ACCOUNT"}
+
+
+def fan_card(i, code):
     t, num, unit, note = VIDEOS[code]
     c = code.lower()
     hi, low = video_src(code)
     low_attr = ' data-low="{0}"'.format(low) if low else ""
-    return '''<button class="rcard" type="button" data-video="{hi}"{low} data-cap="{cap}" aria-label="{title}">
-      <img decoding="async" src="img/v/{c}.jpg?v=6" alt="">
-      <span class="rcard-cap"><b>{title}</b><em>{num}<small>{unit}</small></em></span>
-    </button>'''.format(hi=hi, low=low_attr, cap=e(t + " · " + num + " " + unit),
-                        title=e(t), c=c, num=e(num), unit=e(unit))
+    return '''<button class="fan-card" type="button" data-video="{hi}"{low} data-cap="{cap}" data-cursor="PLAY" aria-label="{title}">
+      <span class="fan-card-inner">
+        <img class="fan-canvas" src="img/v/{c}.jpg?v=6" alt="" draggable="false">
+        <span class="fan-card-top"><span>{idx} / {total}</span><span>{tag}</span></span>
+        <span class="fan-card-copy"><span>{stat}</span><b>{title}</b><i>{note}</i></span>
+      </span>
+    </button>'''.format(
+        hi=hi, low=low_attr, cap=e(t + " · " + num + " " + unit), title=e(t), c=c,
+        idx="{:02d}".format(i + 1), total="{:02d}".format(len(PORTRAIT)),
+        tag=FAN_TAG.get(code[0], "FILM"), stat=e(num + " " + unit), note=e(note))
 
 
-reel_cards = "\n".join(reel_card(code) for code in PORTRAIT)
+reel_cards = "\n".join(fan_card(i, code) for i, code in enumerate(PORTRAIT))
 REEL_TAGS = ["AI DIRECTOR", "AI SHORTS", "MOTION COMICS", "BRAND FILMS", "IP ACCOUNTS", "FEED ADS"]
-reel_tags = "".join("<span>{0}</span><i></i>".format(t) for t in REEL_TAGS)
+reel_tags = "".join("<span>{0}</span><i>✳</i>".format(t) for t in REEL_TAGS) * 3
+
+hero_slides = [
+    ("ai-3", "《月下》 · 铠甲勇士 AI 热梗 · 427w 播放"),
+    ("ai-2", "红米手机 × 铠甲勇士 · AI 商单 · 613w 播放"),
+    ("ai-1", "铠甲勇士 AI 短剧 · 封面"),
+]
+hs_imgs = "\n".join(
+    '<img class="hs-img{active}" src="img/{src}.jpg" alt="{alt}"{extra}>'.format(
+        active=" active" if i == 0 else "", src=s, alt=e(c),
+        extra=' fetchpriority="high"' if i == 0 else ' loading="lazy"')
+    for i, (s, c) in enumerate(hero_slides))
+hs_dots = "\n".join(
+    '<button{cls} type="button" aria-label="第 {n} 张"></button>'.format(
+        cls=' class="active"' if i == 0 else "", n=i + 1)
+    for i in range(len(hero_slides)))
 
 accounts = [
     ("acc-kjys-ks", "快手 · 铠甲勇士", "715.7W+", "粉丝", "奥飞头部 IP 官号，快手号 1862346670"),
@@ -200,7 +223,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=22">
 </head>
 <body>
 
@@ -222,8 +245,8 @@ PAGE = f'''<!doctype html>
 
 <main>
 
-<section class="hero">
-  <div class="wrap hero-text">
+<section class="hero wrap">
+  <div class="hero-text">
     <p class="kicker">AI Director · Content Creator</p>
     <h1><span class="name">Lin</span><span class="tag">AI 影像导演 · 新媒体内容主理人</span></h1>
     <p class="lede">5 年头部 IP 与品牌内容经验，也独立制作漫剧和 MV。<br>从拆剧本、画分镜、锁角色和场景资产，到生成镜头、剪辑配乐都能自己跑通。</p>
@@ -238,13 +261,40 @@ PAGE = f'''<!doctype html>
       <div><dt>200+</dt><dd>品牌合作项目</dd></div>
     </dl>
   </div>
-  <div class="reel" aria-label="竖屏作品">
-    <div class="reel-back" aria-hidden="true"></div>
-    <div class="reel-front"><div class="reel-row">{reel_cards}</div></div>
-    <span class="reel-cursor" aria-hidden="true">PLAY</span>
-  </div>
-  <div class="reel-tape" aria-hidden="true"><div class="reel-tape-row">{reel_tags}{reel_tags}{reel_tags}{reel_tags}</div></div>
+  <figure class="hero-media hero-slider" aria-label="代表作轮播">
+    <div class="hero-stage">
+      {hs_imgs}
+      <button class="hs-btn hs-prev" type="button" aria-label="上一张">‹</button>
+      <button class="hs-btn hs-next" type="button" aria-label="下一张">›</button>
+    </div>
+    <div class="hero-foot">
+      <figcaption class="hs-cap">{e(hero_slides[0][1])}</figcaption>
+      <div class="hs-dots">{hs_dots}</div>
+    </div>
+  </figure>
 </section>
+
+<section class="featured" id="portrait" aria-labelledby="portrait-title">
+  <div class="featured-heading">
+    <div class="featured-kicker">
+      <span><i></i>SELECTED FILMS / 竖屏成片</span>
+      <span>SCROLL / DISCOVER</span>
+    </div>
+    <h2 id="portrait-title">PORTRAIT<br><span>WORKS</span></h2>
+    <p>全部竖屏成片，放在同一条轨道上。<br>悬停放大，拖动换位，点开播放。</p>
+  </div>
+  <div class="showcase-stage is-orbit">
+    <div class="stage-grid" aria-hidden="true"></div>
+    <div class="fan-deck">{reel_cards}</div>
+  </div>
+  <div class="featured-footer">
+    <span>20 FILMS</span>
+    <span>HOVER · DRAG · PLAY</span>
+    <a href="#aigc">看全部作品 <i>↓</i></a>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div class="ticker-track">{reel_tags}{reel_tags}</div></div>
+<div class="cursor" aria-hidden="true"><span>PLAY</span></div>
 
 <!-- AIGC 代表作 -->
 <div class="dark-band" id="aigc">
@@ -437,8 +487,8 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=14"></script>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/i18n.js?v=15"></script>
+<script src="assets/app.js?v=10"></script>
 </body>
 </html>
 '''
