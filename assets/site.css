@@ -119,8 +119,9 @@ p { margin: 0; }
 
 /* 深色影院底 */
 .dark-band { background: var(--night); color: var(--night-ink); padding-bottom: 72px; margin-top: 110px; }
+.dark-band + .dark-band { margin-top: 0; }
 .dark-band .section, .dark-band.section { padding-top: 100px; }
-.dark-band .sec-sub, .dark-band .case-text p { color: var(--night-muted); }
+.dark-band .sec-sub, .dark-band .case-text p, .dark-band .fine, .dark-band .edu { color: var(--night-muted); }
 .dark-band .meta div { border-color: var(--night-line); }
 .dark-band .meta dt, .dark-band .case h3 small, .dark-band .facts li { color: var(--night-muted); }
 .dark-band .facts b { color: var(--night-ink); }
@@ -138,6 +139,19 @@ p { margin: 0; }
 .chips { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { padding: 5px 14px; border-radius: 99px; border: 1px solid var(--line); font-size: 13px; color: var(--ink-2); background: var(--card); }
 .dark-band .chips li { border-color: var(--night-line); color: var(--night-ink); background: transparent; }
+.dark-band .steps li { border-color: var(--night-line); }
+.dark-band .steps b { color: var(--night-ink); }
+.dark-band .toolrows span { color: var(--night-muted); }
+.dark-band .steps span { color: var(--night-muted); }
+.dark-band .group-head { border-color: var(--night-line); }
+.dark-band .group-head h3 { color: var(--night-ink); }
+.dark-band .group-head p { color: var(--night-muted); }
+.dark-band .acc { background: var(--night-2); border-color: var(--night-line); }
+.dark-band .acc h4, .dark-band .big-stats b, .dark-band .timeline .co, .dark-band .timeline ul b { color: var(--night-ink); }
+.dark-band .acc p, .dark-band .acc .num small, .dark-band .big-stats span { color: var(--night-muted); }
+.dark-band .timeline > li { border-color: var(--night-line); }
+.dark-band .timeline .when, .dark-band .timeline ul li { color: var(--night-muted); }
+.dark-band .timeline .role { color: #F07A62; }
 
 /* 视频墙 */
 .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 26px 20px; }

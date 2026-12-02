@@ -199,7 +199,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=18">
+<link rel="stylesheet" href="assets/site.css?v=19">
 </head>
 <body>
 
@@ -260,7 +260,8 @@ PAGE = f'''<!doctype html>
   </section>
 </div>
 
-<section id="workflow" class="section wrap">
+<div class="dark-band" id="workflow">
+<section class="section wrap">
   <div class="sec-head">
     <p class="kicker">Process &amp; Tools</p>
     <h2>制作流程与工具</h2>
@@ -283,6 +284,7 @@ PAGE = f'''<!doctype html>
     <div><span>投放 / 数据</span><ul class="chips"><li>巨量引擎</li><li>巨量千川</li><li>巨量星图</li><li>巨量算数</li><li>蝉妈妈</li><li>飞瓜</li></ul></div>
   </div>
 </section>
+</div>
 
 <!-- 视频作品 -->
 <section id="videos" class="section wrap">
@@ -300,7 +302,8 @@ PAGE = f'''<!doctype html>
 </section>
 
 <!-- 账号运营 -->
-<section id="accounts" class="section wrap">
+<div class="dark-band" id="accounts">
+<section class="section wrap">
   <div class="sec-head">
     <p class="kicker">Account Operation</p>
     <h2>头部 IP + 品牌账号矩阵</h2>
@@ -324,6 +327,7 @@ PAGE = f'''<!doctype html>
     <li><b>8800W+</b>单条最高播放</li><li><b>359.5W</b>单条最高点赞</li><li><b>6W+</b>单条最高评论</li><li><b>1534.3W</b>B站系列内容播放</li>
   </ul>
 </section>
+</div>
 
 <!-- 品牌合作 -->
 <section id="brands" class="section wrap">
@@ -346,7 +350,8 @@ PAGE = f'''<!doctype html>
 </section>
 
 <!-- 经历 -->
-<section id="experience" class="section wrap">
+<div class="dark-band" id="experience">
+<section class="section wrap">
   <div class="sec-head">
     <p class="kicker">Experience</p>
     <h2>工作履历</h2>
@@ -380,6 +385,7 @@ PAGE = f'''<!doctype html>
   </ol>
   <p class="edu">中国海洋大学（985）· 法学学士 · 2018 — 2022　｜　B站 6 级号，抖音 / 小红书 / TikTok / X / YouTube 均有账号，自媒体获赞 50w+</p>
 </section>
+</div>
 
 <!-- 合作方向 -->
 <section id="services" class="section wrap">
