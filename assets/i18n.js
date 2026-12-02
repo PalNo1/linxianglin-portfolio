@@ -229,7 +229,7 @@ window.I18N = {
  "统筹 3 个特摄 IP 的选题与制作，订立 SOP 与 AIGC 流程。": "Owned topics and production for 3 tokusatsu IPs, and wrote the SOP and AIGC flow.",
  "商业变现：": "Revenue:",
  "授权 5 家、商单 ¥220w+，带动玩具 GMV ¥490w+。": "5 licensees, ¥2.2M+ in ad work, ¥4.9M in toy GMV.",
- "网易 · 春风": "NetEase · Chunfeng",
+ "网易严选": "NetEase Yanxuan",
  "内容运营": "Content",
  "账号运营：": "Accounts:",
  "独立负责多平台矩阵，年曝光 5000w+，孵化 15 个账号、增粉 30w+。": "Ran the multi-platform network alone. 50M+ yearly reach, 15 accounts, 300k new followers.",

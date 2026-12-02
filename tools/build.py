@@ -353,7 +353,7 @@ PAGE = f'''<!doctype html>
       </ul>
     </li>
     <li>
-      <div><p class="when">2024.07 — 2026.02</p><p class="co">网易 · 春风</p><p class="role">内容运营</p></div>
+      <div><p class="when">2024.07 — 2026.02</p><p class="co">网易严选</p><p class="role">内容运营</p></div>
       <ul>
         <li><b>账号运营：</b>独立负责多平台矩阵，年曝光 5000w+，孵化 15 个账号、增粉 30w+。</li>
         <li><b>AIGC：</b>用 AI 把制作成本降低 65%，20 个月 AI 视频曝光 1400w。</li>
@@ -419,7 +419,7 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=7"></script>
+<script src="assets/i18n.js?v=8"></script>
 <script src="assets/app.js?v=4"></script>
 </body>
 </html>
