@@ -75,7 +75,7 @@ def vcard(code, group):
     short = {"C1": " short crop-top", "C5": " short crop-bottom"}.get(code, "")
     ex = " · 节选" if code in EXCERPT else ""
     return f'''<div class="vcard{land}{short}" data-lb="{group}" data-video="{hi}"{low_attr} data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
-  <div class="thumb"><img loading="lazy" src="img/v/{c}.jpg?v=4" alt="{e(t)}"><span class="dur">{dur(code)}{ex}</span><i class="pi"></i><b class="badge">{e(num)}<small>{e(unit)}</small></b></div>
+  <div class="thumb"><img loading="lazy" src="img/v/{c}.jpg?v=5" alt="{e(t)}"><span class="dur">{dur(code)}{ex}</span><i class="pi"></i><b class="badge">{e(num)}<small>{e(unit)}</small></b></div>
   <h4>{e(t)}</h4><p>{e(note)}</p>
 </div>'''
 
@@ -91,7 +91,7 @@ def case_video(code, label="播放成片"):
     hi, low = video_src(code)
     low_attr = ' data-low="{0}"'.format(low) if low else ""
     return f'''<div class="video" style="--ar:{ar(code)}" data-video="{hi}"{low_attr}>
-          <button class="play" aria-label="播放{e(t)}"><img src="img/v/{c}.jpg?v=4" alt=""><span>{label}</span></button>
+          <button class="play" aria-label="播放{e(t)}"><img src="img/v/{c}.jpg?v=5" alt=""><span>{label}</span></button>
         </div>'''
 
 
