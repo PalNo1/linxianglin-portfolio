@@ -159,7 +159,8 @@ p { margin: 0; }
 
 /* 深色影院底 */
 .dark-band { background: var(--night); color: var(--night-ink); padding-bottom: 72px; margin-top: 110px; }
-.dark-band + .dark-band, #aigc.dark-band { margin-top: 0; }
+.dark-band + .dark-band { margin-top: 0; }
+#aigc.dark-band { margin-top: calc(-1.14vw - 2px); }
 .dark-band .section, .dark-band.section { padding-top: 100px; }
 .dark-band .sec-sub, .dark-band .case-text p, .dark-band .fine, .dark-band .edu { color: var(--night-muted); }
 .dark-band .meta div { border-color: var(--night-line); }
