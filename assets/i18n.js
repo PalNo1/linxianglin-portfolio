@@ -345,6 +345,7 @@ window.I18N = {
  "以上为部分合作品牌；奥飞/网易/娇兰任职期间联动品牌方180+，积累了多品类品牌资源。": "A selection. At Alpha, NetEase and Gialen I worked with 180+ brands across categories.",
  "Seedance · Flux · Midjourney · 剪映": "Seedance · Flux · Midjourney · CapCut",
  "Seedance · 剪映": "Seedance · CapCut",
+ "Seedance · Flux": "Seedance · Flux",
  "Flux · 剪映": "Flux · CapCut",
  "Flux · Midjourney": "Flux · Midjourney",
  "Seedance · Midjourney": "Seedance · Midjourney",
