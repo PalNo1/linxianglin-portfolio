@@ -193,7 +193,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="assets/site.css?v=13">
 </head>
 <body>
 
@@ -252,7 +252,7 @@ PAGE = f'''<!doctype html>
       <h2>AI 短片 · 短剧 · 漫剧</h2>
       <p class="sec-sub">在奥飞和网易期间用 AI 做的 IP 内容与品牌商单，AI 广告和剧情片累计曝光 4500W+，<br>带来直接广告收益 40W+。以下作品从选题、脚本、分镜到生成与剪辑均由我独立完成。</p>
     </div>
-    <p class="preview-note"><i aria-hidden="true"></i>点击播放</p>
+    <p class="preview-note"><i aria-hidden="true"></i><span>点击播放<br>（视频右下角切换画质）</span></p>
     </div>
     {aigc_cases}
     <div class="wrap">
@@ -430,7 +430,7 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=11"></script>
+<script src="assets/i18n.js?v=12"></script>
 <script src="assets/app.js?v=5"></script>
 </body>
 </html>

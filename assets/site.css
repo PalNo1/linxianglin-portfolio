@@ -102,7 +102,7 @@ p { margin: 0; }
 .video video { width: 100%; height: 100%; object-fit: contain; background: #000; }
 .player { position: relative; max-width: 100%; max-height: inherit; }
 .video .player, .video .player video { width: 100%; height: 100%; }
-.qsel { position: absolute; top: 12px; right: 12px; z-index: 2; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(12, 10, 12, .62); backdrop-filter: blur(10px); }
+.qsel { position: absolute; right: 12px; bottom: 52px; z-index: 2; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(12, 10, 12, .62); backdrop-filter: blur(10px); }
 .qsel button { border: 0; background: transparent; color: rgba(255, 255, 255, .82); font: inherit; font-size: 12px; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
 .qsel button.on { background: #fff; color: #1a1614; font-weight: 650; }
 .play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: #000; cursor: pointer; color: #fff; font: inherit; }
@@ -143,12 +143,12 @@ p { margin: 0; }
 .vgrid.works .vcard.short.crop-top .thumb img { object-fit: cover; object-position: center 86%; }
 .vgrid.works .vcard.short.crop-bottom .thumb img { object-fit: cover; object-position: center top; }
 #aigc .sec-head { margin-bottom: 0; }
-.preview-note { display: flex; align-items: center; justify-content: center; gap: 14px; width: min(320px, 100%); margin: 0 auto 0 0; min-height: 128px; color: var(--night-ink); font-size: 22px; font-weight: 700; letter-spacing: .12em; animation: preview-bob 2.6s ease-in-out infinite; }
+.preview-note { display: flex; align-items: center; justify-content: center; gap: 14px; width: min(340px, 100%); margin: 0 auto 0 0; min-height: 128px; color: var(--night-ink); font-size: 22px; font-weight: 700; letter-spacing: .06em; line-height: 1.35; text-align: center; animation: preview-bob 2.6s ease-in-out infinite; }
 .preview-note i { position: relative; width: 16px; height: 26px; flex: none; }
 .preview-note i::before { content: ""; position: absolute; left: 7px; top: 0; width: 1.5px; height: 14px; background: #F07A62; }
 .preview-note i::after { content: ""; position: absolute; left: 3px; top: 11px; width: 9px; height: 9px; border-right: 1.5px solid #F07A62; border-bottom: 1.5px solid #F07A62; transform: rotate(45deg); }
 @keyframes preview-bob { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
-html[lang="en"] .preview-note { width: min(440px, 100%); letter-spacing: .04em; }
+html[lang="en"] .preview-note { width: min(460px, 100%); letter-spacing: .02em; }
 html[lang="en"] .timeline ul li { white-space: normal; }
 #videos .group-head { margin: 40px 0 16px; }
 .vcard { cursor: pointer; }
@@ -323,7 +323,7 @@ html[lang="en"] .timeline ul li { white-space: normal; }
   .preview-note { font-size: 18px; letter-spacing: .08em; min-height: 96px; }
   .steps, .steps.six { grid-template-columns: 1fr 1fr; }
   .lb-nav { display: none; }
-  .qsel { top: 8px; right: 8px; }
+  .qsel { right: 8px; bottom: 44px; }
   .qsel button { font-size: 11px; padding: 4px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .rev { opacity: 1; transform: none; } .hs-img { transition: none; } .preview-note { animation: none; } }

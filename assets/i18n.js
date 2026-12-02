@@ -354,6 +354,7 @@ window.I18N = {
  "Seedance · Midjourney": "Seedance · Midjourney",
  "所有视频点开即可在线播放（低画质高速预览）": "Click any card to play (low-resolution preview for faster loading)",
  "点击播放": "Play",
+ "（视频右下角切换画质）": "(switch quality at the lower right)",
  "所有视频点开即可在线播放": "Click any card to play",
  "低画质高速预览": "Low-resolution preview"
 };
