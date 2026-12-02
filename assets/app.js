@@ -35,9 +35,7 @@
     cap.textContent = prefix && caption ? `${prefix} · ${caption}` : (caption || prefix);
     $('#lb-prev').hidden = $('#lb-next').hidden = list.length < 2;
     if (it.video) {
-      const v = document.createElement('video');
-      Object.assign(v, { src: it.video, poster: it.poster || '', controls: true, autoplay: true, playsInline: true });
-      stage.append(v);
+      stage.append(mountPlayer(it.low, it.video, it.poster || ''));
     } else {
       const im = new Image();
       im.src = it.src; im.alt = caption;
@@ -83,7 +81,7 @@
       const img = $('img', el);
       const caption = el.dataset.cap || (img && img.alt) || '';
       return el.dataset.video
-        ? { video: el.dataset.video, poster: img && img.currentSrc, caption }
+        ? { video: el.dataset.video, low: el.dataset.low || '', poster: img && img.currentSrc, caption }
         : { src: el.dataset.full || (img && img.src), caption };
     });
   }
@@ -98,10 +96,53 @@
 
   /* ---------- 案例里的视频：点了才加载 ---------- */
   $$('.video[data-video]').forEach((box) => $('.play', box).addEventListener('click', () => {
-    const v = document.createElement('video');
-    Object.assign(v, { src: box.dataset.video, controls: true, autoplay: true, playsInline: true });
-    box.replaceChildren(v);
+    box.replaceChildren(mountPlayer(box.dataset.low || '', box.dataset.video, ''));
   }));
+
+  // 高于 720P 的片子默认播 720P，右上角可切回原画。切换时停在原来的进度。
+  function qText(q) {
+    const en = document.documentElement.lang === 'en';
+    if (q === 'hd') return { label: en ? 'Original' : '原画', aria: en ? 'Original quality' : '原画质' };
+    return { label: '720P', aria: en ? '720p' : '720P' };
+  }
+  function mountPlayer(low, hd, poster) {
+    const wrap = document.createElement('div');
+    wrap.className = 'player';
+    const v = document.createElement('video');
+    const useLow = !!low;
+    Object.assign(v, { src: useLow ? low : hd, poster: poster || '', controls: true, autoplay: true, playsInline: true });
+    wrap.append(v);
+    if (!useLow) return wrap;
+    const sel = document.createElement('div');
+    sel.className = 'qsel';
+    sel.addEventListener('click', (e) => e.stopPropagation());
+    ['sd', 'hd'].forEach((q) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.q = q;
+      const text = qText(q);
+      b.textContent = text.label;
+      b.setAttribute('aria-label', text.aria);
+      if (q === 'sd') b.className = 'on';
+      b.addEventListener('click', () => {
+        if (b.classList.contains('on')) return;
+        const t = v.currentTime || 0;
+        const paused = v.paused;
+        const resume = () => {
+          v.removeEventListener('loadeddata', resume);
+          const dur = v.duration;
+          if (Number.isFinite(dur)) v.currentTime = Math.min(t, Math.max(0, dur - 0.05));
+          if (!paused) v.play().catch(() => {});
+        };
+        v.addEventListener('loadeddata', resume);
+        v.src = q === 'sd' ? low : hd;
+        sel.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      });
+      sel.append(b);
+    });
+    wrap.append(sel);
+    return wrap;
+  }
 
   /* ---------- 首屏轮播 ---------- */
   let syncHeroCap = () => {};
@@ -185,7 +226,7 @@
       acceptNode(n) {
         if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         const p = n.parentElement;
-        if (!p || p.closest('#lang, .logo, script, style')) return NodeFilter.FILTER_REJECT;
+        if (!p || p.closest('#lang, .logo, .qsel, script, style')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       },
     });
@@ -195,7 +236,7 @@
       node.nodeValue = swap(textOrig.get(node), en);
     }
     $$('[alt], [aria-label], [data-cap]').forEach((el) => {
-      if (el.id === 'lang') return;
+      if (el.id === 'lang' || el.closest('.qsel')) return;
       ['alt', 'aria-label', 'data-cap'].forEach((name) => {
         if (!el.hasAttribute(name)) return;
         let bag = attrOrig.get(el);
@@ -215,6 +256,11 @@
     btn.textContent = en ? '中文' : 'EN';
     btn.setAttribute('aria-label', en ? '切换到中文' : 'Switch to English');
     try { localStorage.setItem('lx-lang', en ? 'en' : 'zh'); } catch (err) { /* private mode */ }
+    $$('.qsel button').forEach((b) => {
+      const text = qText(b.dataset.q);
+      b.textContent = text.label;
+      b.setAttribute('aria-label', text.aria);
+    });
     syncHeroCap();
     if (!lb.hidden) {
       const it = list[idx];

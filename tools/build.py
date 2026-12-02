@@ -58,13 +58,23 @@ def dur(code):
     return f"{s // 60}:{s % 60:02d}"
 
 
+def video_src(code):
+    c = code.lower()
+    hi = "media/{0}.mp4?v=3".format(c)
+    if min(MEDIA[code]["w"], MEDIA[code]["h"]) > 720:
+        return hi, "media/720/{0}.mp4?v=1".format(c)
+    return hi, ""
+
+
 def vcard(code, group):
     t, num, unit, note = VIDEOS[code]
     c = code.lower()
+    hi, low = video_src(code)
+    low_attr = ' data-low="{0}"'.format(low) if low else ""
     land = " land" if MEDIA[code]["w"] > MEDIA[code]["h"] else ""
     short = {"C1": " short crop-top", "C5": " short crop-bottom"}.get(code, "")
     ex = " · 节选" if code in EXCERPT else ""
-    return f'''<div class="vcard{land}{short}" data-lb="{group}" data-video="media/{c}.mp4?v=3" data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
+    return f'''<div class="vcard{land}{short}" data-lb="{group}" data-video="{hi}"{low_attr} data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
   <div class="thumb"><img loading="lazy" src="img/v/{c}.jpg?v=4" alt="{e(t)}"><span class="dur">{dur(code)}{ex}</span><i class="pi"></i><b class="badge">{e(num)}<small>{e(unit)}</small></b></div>
   <h4>{e(t)}</h4><p>{e(note)}</p>
 </div>'''
@@ -78,7 +88,9 @@ def vgrid(codes, group, cls=""):
 def case_video(code, label="播放成片"):
     c = code.lower()
     t = VIDEOS[code][0]
-    return f'''<div class="video" style="--ar:{ar(code)}" data-video="media/{c}.mp4?v=3">
+    hi, low = video_src(code)
+    low_attr = ' data-low="{0}"'.format(low) if low else ""
+    return f'''<div class="video" style="--ar:{ar(code)}" data-video="{hi}"{low_attr}>
           <button class="play" aria-label="播放{e(t)}"><img src="img/v/{c}.jpg?v=4" alt=""><span>{label}</span></button>
         </div>'''
 
@@ -181,7 +193,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/site.css?v=12">
 </head>
 <body>
 
@@ -419,7 +431,7 @@ PAGE = f'''<!doctype html>
 </div>
 
 <script src="assets/i18n.js?v=10"></script>
-<script src="assets/app.js?v=4"></script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>
 '''
