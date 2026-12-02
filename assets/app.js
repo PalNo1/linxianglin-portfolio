@@ -151,45 +151,122 @@
     return wrap;
   }
 
-  /* ---------- 首屏轮播 ---------- */
+  /* ---------- 首屏竖屏轮播：后层反向慢移，前层自动滑，拖动可拨，点开播放 ---------- */
   let syncHeroCap = () => {};
-  const hs = $('.hero-slider');
-  if (hs) {
-    const imgs = $$('.hs-img', hs), dots = $$('.hs-dots button', hs), capEl = $('.hs-cap', hs);
-    heroImgs = imgs;
-    let hi = 0, timer = null, capTimer = null;
-    const go = (n) => {
-      const ni = (n + imgs.length) % imgs.length;
-      if (ni === hi) return;
-      imgs[hi].classList.remove('active'); dots[hi].classList.remove('active');
-      hi = ni;
-      imgs[hi].classList.add('active'); dots[hi].classList.add('active');
-      clearTimeout(capTimer); capEl.classList.add('fading');
-      capTimer = setTimeout(() => { capEl.textContent = imgs[hi].alt; capEl.classList.remove('fading'); }, 220);
-    };
-    syncHeroCap = () => { capEl.textContent = imgs[hi].alt; capEl.classList.remove('fading'); };
-    const start = () => { clearInterval(timer); timer = setInterval(() => go(hi + 1), 4500); };
-    const stop = () => clearInterval(timer);
-    $('.hs-prev', hs).addEventListener('click', (e) => { e.stopPropagation(); go(hi - 1); start(); });
-    $('.hs-next', hs).addEventListener('click', (e) => { e.stopPropagation(); go(hi + 1); start(); });
-    dots.forEach((d, i) => d.addEventListener('click', () => { go(i); start(); }));
-    hs.addEventListener('mouseenter', stop); hs.addEventListener('mouseleave', start);
-    const st = $('.hero-stage', hs);
-    let sx = null, swiped = false;
-    st.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { sx = e.touches[0].clientX; swiped = false; stop(); } }, { passive: true });
-    st.addEventListener('touchend', (e) => {
-      if (sx == null) return;
-      const dx = e.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(dx) > 36) { swiped = true; go(hi + (dx < 0 ? 1 : -1)); }
-      start();
-    }, { passive: true });
-    st.addEventListener('click', () => {
-      if (swiped) { swiped = false; return; }
-      currentEls = null;
-      heroImgs = imgs;
-      openLB(imgs.map((im) => ({ src: im.src, caption: im.alt })), hi);
+  const reel = $('.reel');
+  if (reel) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const front = $('.reel-row', reel);
+    const cards = $$('.rcard', front);
+    cards.forEach((el) => {
+      const copy = el.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.tabIndex = -1;
+      front.append(copy);
     });
-    start();
+    const back = $('.reel-back', reel);
+    const backRow = document.createElement('div');
+    backRow.className = 'reel-row';
+    const paintBack = () => cards.forEach((el) => {
+      const ghost = document.createElement('div');
+      ghost.className = 'rcard';
+      const im = document.createElement('img');
+      const src = $('img', el);
+      im.src = src ? src.getAttribute('src') : '';
+      im.alt = '';
+      im.decoding = 'async';
+      ghost.append(im);
+      backRow.append(ghost);
+    });
+    paintBack();
+    paintBack();
+    back.append(backRow);
+
+    const reelItems = () => cards.map((el) => {
+      const img = $('img', el);
+      return {
+        video: el.dataset.video,
+        low: el.dataset.low || '',
+        poster: img ? (img.currentSrc || img.src) : '',
+        caption: el.dataset.cap || el.getAttribute('aria-label') || '',
+      };
+    });
+    const openCard = (card) => {
+      const i = cards.findIndex((el) => el.dataset.video === card.dataset.video);
+      currentEls = cards;
+      heroImgs = [];
+      openLB(reelItems(), i < 0 ? 0 : i);
+    };
+
+    let x = 0;
+    let bx = 0;
+    let backReady = false;
+    let dragging = false;
+    let moved = 0;
+    let lastX = 0;
+    let paused = false;
+    let last = performance.now();
+    const speed = 46;
+    const wrap = (value, span) => {
+      if (!span) return value;
+      let n = value;
+      while (n <= -span) n += span;
+      while (n > 0) n -= span;
+      return n;
+    };
+    const frame = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const spanB = backRow.scrollWidth / 2;
+      if (!backReady && spanB) { bx = -spanB * 0.38; backReady = true; }
+      if (!dragging && !paused && !reduce) {
+        x -= speed * dt;
+        bx += speed * 0.62 * dt;
+      }
+      x = wrap(x, front.scrollWidth / 2);
+      bx = wrap(bx, spanB);
+      front.style.transform = 'translate3d(' + x + 'px,0,0)';
+      backRow.style.transform = 'translate3d(' + bx + 'px,0,0)';
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+
+    reel.addEventListener('mouseenter', () => { paused = true; });
+    reel.addEventListener('mouseleave', () => { paused = false; dragging = false; });
+    reel.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      x -= e.deltaX;
+      bx += e.deltaX * 0.45;
+    }, { passive: false });
+    front.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      moved = 0;
+      lastX = e.clientX;
+      front.setPointerCapture(e.pointerId);
+    });
+    front.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      moved += Math.abs(dx);
+      x += dx;
+      bx -= dx * 0.45;
+    });
+    front.addEventListener('pointerup', () => { dragging = false; });
+    front.addEventListener('pointercancel', () => { dragging = false; });
+    front.addEventListener('click', (e) => {
+      const card = e.target.closest('.rcard');
+      if (!card) return;
+      if (moved > 8) { moved = 0; return; }
+      openCard(card);
+    });
+    cards.forEach((card) => card.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      openCard(card);
+    }));
   }
 
   /* ---------- 复制联系方式 ---------- */

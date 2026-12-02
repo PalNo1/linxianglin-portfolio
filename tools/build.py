@@ -152,20 +152,25 @@ aigc_cases = "".join([
           "这是我从「做 IP 短视频」走向「做 AI 漫剧导演」的作品，也是目前最想继续深入的方向：剧本拆镜、角色资产锁定、批量镜头把关和成片节奏都能独立跑通。"]),
 ])
 
-hero_slides = [
-    ("ai-3", "《月下》 · 铠甲勇士 AI 热梗 · 427w 播放"),
-    ("ai-2", "红米手机 × 铠甲勇士 · AI 商单 · 613w 播放"),
-    ("ai-1", "铠甲勇士 AI 短剧 · 封面"),
-]
-hs_imgs = "\n".join(
-    '<img class="hs-img{active}" src="img/{src}.jpg" alt="{alt}"{extra}>'.format(
-        active=" active" if i == 0 else "", src=s, alt=e(c),
-        extra=' fetchpriority="high"' if i == 0 else ' loading="lazy"')
-    for i, (s, c) in enumerate(hero_slides))
-hs_dots = "\n".join(
-    '<button{cls} type="button" aria-label="第 {n} 张"></button>'.format(
-        cls=' class="active"' if i == 0 else "", n=i + 1)
-    for i in range(len(hero_slides)))
+# 首页轮播只放已经在页面上的竖屏成片，顺序从代表作到账号。
+PORTRAIT = ["B4", "B5", "B1", "B2", "B6", "B7", "A4", "A9", "A6", "A2",
+            "D1", "D3", "D5", "C5", "C1", "D4", "D6", "D9", "D10", "D11"]
+
+
+def reel_card(code):
+    t, num, unit, note = VIDEOS[code]
+    c = code.lower()
+    hi, low = video_src(code)
+    low_attr = ' data-low="{0}"'.format(low) if low else ""
+    return '''<button class="rcard" type="button" data-video="{hi}"{low} data-cap="{cap}" aria-label="{title}">
+      <img decoding="async" src="img/v/{c}.jpg?v=6" alt="">
+      <span class="rcard-cap"><b>{title}</b><em>{num}<small>{unit}</small></em></span>
+      <i class="rdot" aria-hidden="true"></i>
+    </button>'''.format(hi=hi, low=low_attr, cap=e(t + " · " + num + " " + unit),
+                        title=e(t), c=c, num=e(num), unit=e(unit))
+
+
+reel_cards = "\n".join(reel_card(code) for code in PORTRAIT)
 
 accounts = [
     ("acc-kjys-ks", "快手 · 铠甲勇士", "715.7W+", "粉丝", "奥飞头部 IP 官号，快手号 1862346670"),
@@ -194,7 +199,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=16">
 </head>
 <body>
 
@@ -216,8 +221,8 @@ PAGE = f'''<!doctype html>
 
 <main>
 
-<section class="hero wrap">
-  <div class="hero-text">
+<section class="hero">
+  <div class="wrap hero-text">
     <p class="kicker">AI Director · Content Creator</p>
     <h1><span class="name">Lin</span><span class="tag">AI 影像导演 · 新媒体内容主理人</span></h1>
     <p class="lede">5 年头部 IP 与品牌内容经验，也独立制作漫剧和 MV。<br>从拆剧本、画分镜、锁角色和场景资产，到生成镜头、剪辑配乐都能自己跑通。</p>
@@ -232,17 +237,10 @@ PAGE = f'''<!doctype html>
       <div><dt>200+</dt><dd>品牌合作项目</dd></div>
     </dl>
   </div>
-  <figure class="hero-media hero-slider" aria-label="代表作轮播">
-    <div class="hero-stage">
-      {hs_imgs}
-      <button class="hs-btn hs-prev" type="button" aria-label="上一张">‹</button>
-      <button class="hs-btn hs-next" type="button" aria-label="下一张">›</button>
-    </div>
-    <div class="hero-foot">
-      <figcaption class="hs-cap">{e(hero_slides[0][1])}</figcaption>
-      <div class="hs-dots">{hs_dots}</div>
-    </div>
-  </figure>
+  <div class="reel" aria-label="竖屏作品">
+    <div class="reel-back" aria-hidden="true"></div>
+    <div class="reel-front"><div class="reel-row">{reel_cards}</div></div>
+  </div>
 </section>
 
 <!-- AIGC 代表作 -->
@@ -431,8 +429,8 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=12"></script>
-<script src="assets/app.js?v=6"></script>
+<script src="assets/i18n.js?v=14"></script>
+<script src="assets/app.js?v=7"></script>
 </body>
 </html>
 '''
