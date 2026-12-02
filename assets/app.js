@@ -151,7 +151,7 @@
     return wrap;
   }
 
-  /* ---------- 首屏竖屏轮播：后层反向慢移，前层自动滑，拖动可拨，点开播放 ---------- */
+  /* ---------- 首屏竖屏轮播：后层虚化反向慢移，前层叠牌随鼠标放大，拖动可拨，点开播放 ---------- */
   let syncHeroCap = () => {};
   const reel = $('.reel');
   if (reel) {
@@ -198,46 +198,98 @@
       openLB(reelItems(), i < 0 ? 0 : i);
     };
 
+    // 前排卡片互相叠压，离焦点（鼠标或画面中线）越近越大越靠前，两侧向内微转，像一副摊开的牌。
+    const all = $$('.rcard', front);
+    const ghosts = $$('.rcard', backRow);
+    const cursor = $('.reel-cursor', reel);
+    const n = cards.length;
+    let geo = [];
+    let period = 0;
+    let periodB = 0;
+    const measure = () => {
+      geo = all.map((el) => ({ el, left: el.offsetLeft, w: el.offsetWidth }));
+      period = all.length > n ? all[n].offsetLeft - all[0].offsetLeft : 0;
+      periodB = ghosts.length > n ? ghosts[n].offsetLeft - ghosts[0].offsetLeft : 0;
+    };
+    measure();
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+
     let x = 0;
     let bx = 0;
-    let backReady = false;
+    let vel = 0;
+    let fx = reel.clientWidth / 2;
+    let px = null;
+    let keyCard = null;
     let dragging = false;
     let moved = 0;
     let lastX = 0;
-    let paused = false;
     let last = performance.now();
-    const speed = 46;
+    const cruise = 34;
     const wrap = (value, span) => {
       if (!span) return value;
-      let n = value;
-      while (n <= -span) n += span;
-      while (n > 0) n -= span;
-      return n;
+      let v = value;
+      while (v <= -span) v += span;
+      while (v > 0) v -= span;
+      return v;
     };
     const frame = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      const spanB = backRow.scrollWidth / 2;
-      if (!backReady && spanB) { bx = -spanB * 0.38; backReady = true; }
-      if (!dragging && !paused && !reduce) {
-        x -= speed * dt;
-        bx += speed * 0.62 * dt;
+      const W = reel.clientWidth;
+      const target = reduce || dragging ? 0 : (px == null && !keyCard ? cruise : cruise * 0.28);
+      vel += (target - vel) * Math.min(1, dt * 3);
+      x -= vel * dt;
+      bx += vel * 0.55 * dt;
+      x = wrap(x, period);
+      bx = wrap(bx, periodB);
+      front.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      backRow.style.transform = 'translate3d(' + bx.toFixed(2) + 'px,0,0)';
+
+      let goal = W / 2;
+      if (keyCard) {
+        const g = geo.find((it) => it.el === keyCard);
+        if (g) goal = g.left + g.w / 2 + x;
+      } else if (px != null) goal = px;
+      fx += (goal - fx) * Math.min(1, dt * (reduce ? 60 : 9));
+
+      for (let i = 0; i < geo.length; i++) {
+        const g = geo[i];
+        const c = g.left + g.w / 2 + x;
+        if (c < -g.w * 2 || c > W + g.w * 2) continue;
+        const d = (c - fx) / g.w;
+        const a = Math.abs(d);
+        const t = Math.max(0, 1 - a / 2.6);
+        const s = 0.8 + 0.38 * t * t;
+        const rot = Math.max(-24, Math.min(24, -d * 10));
+        const lift = -12 * t * t;
+        g.el.style.transform = 'translate3d(0,' + lift.toFixed(1) + 'px,0) rotateY(' + rot.toFixed(2) + 'deg) scale(' + s.toFixed(3) + ')';
+        g.el.style.zIndex = String(1000 - Math.round(a * 10));
+        g.el.style.setProperty('--dim', Math.min(0.5, a * 0.11).toFixed(3));
       }
-      x = wrap(x, front.scrollWidth / 2);
-      bx = wrap(bx, spanB);
-      front.style.transform = 'translate3d(' + x + 'px,0,0)';
-      backRow.style.transform = 'translate3d(' + bx + 'px,0,0)';
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
 
-    reel.addEventListener('mouseenter', () => { paused = true; });
-    reel.addEventListener('mouseleave', () => { paused = false; dragging = false; });
+    const moveCursor = (e, over) => {
+      const r = reel.getBoundingClientRect();
+      const s = dragging ? 0.5 : (over ? 1 : 0.55);
+      cursor.style.transform = 'translate3d(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px,0) scale(' + s + ')';
+    };
+    reel.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = reel.getBoundingClientRect();
+      px = e.clientX - r.left;
+      keyCard = null;
+      reel.classList.add('hover');
+      moveCursor(e, !!e.target.closest('.rcard'));
+    });
+    reel.addEventListener('pointerleave', () => { px = null; dragging = false; reel.classList.remove('hover'); });
     reel.addEventListener('wheel', (e) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
       x -= e.deltaX;
-      bx += e.deltaX * 0.45;
+      bx += e.deltaX * 0.4;
     }, { passive: false });
     front.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
@@ -252,10 +304,20 @@
       lastX = e.clientX;
       moved += Math.abs(dx);
       x += dx;
-      bx -= dx * 0.45;
+      bx -= dx * 0.4;
     });
     front.addEventListener('pointerup', () => { dragging = false; });
     front.addEventListener('pointercancel', () => { dragging = false; });
+    cards.forEach((card) => {
+      card.addEventListener('focus', () => {
+        keyCard = card;
+        reel.scrollLeft = 0;
+        front.parentElement.scrollLeft = 0;
+        const g = geo.find((it) => it.el === card);
+        if (g) x = wrap(reel.clientWidth / 2 - g.left - g.w / 2, period);
+      });
+      card.addEventListener('blur', () => { if (keyCard === card) keyCard = null; });
+    });
     front.addEventListener('click', (e) => {
       const card = e.target.closest('.rcard');
       if (!card) return;

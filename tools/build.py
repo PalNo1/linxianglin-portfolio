@@ -165,12 +165,13 @@ def reel_card(code):
     return '''<button class="rcard" type="button" data-video="{hi}"{low} data-cap="{cap}" aria-label="{title}">
       <img decoding="async" src="img/v/{c}.jpg?v=6" alt="">
       <span class="rcard-cap"><b>{title}</b><em>{num}<small>{unit}</small></em></span>
-      <i class="rdot" aria-hidden="true"></i>
     </button>'''.format(hi=hi, low=low_attr, cap=e(t + " · " + num + " " + unit),
                         title=e(t), c=c, num=e(num), unit=e(unit))
 
 
 reel_cards = "\n".join(reel_card(code) for code in PORTRAIT)
+REEL_TAGS = ["AI DIRECTOR", "AI SHORTS", "MOTION COMICS", "BRAND FILMS", "IP ACCOUNTS", "FEED ADS"]
+reel_tags = "".join("<span>{0}</span><i></i>".format(t) for t in REEL_TAGS)
 
 accounts = [
     ("acc-kjys-ks", "快手 · 铠甲勇士", "715.7W+", "粉丝", "奥飞头部 IP 官号，快手号 1862346670"),
@@ -199,7 +200,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=19">
+<link rel="stylesheet" href="assets/site.css?v=21">
 </head>
 <body>
 
@@ -240,7 +241,9 @@ PAGE = f'''<!doctype html>
   <div class="reel" aria-label="竖屏作品">
     <div class="reel-back" aria-hidden="true"></div>
     <div class="reel-front"><div class="reel-row">{reel_cards}</div></div>
+    <span class="reel-cursor" aria-hidden="true">PLAY</span>
   </div>
+  <div class="reel-tape" aria-hidden="true"><div class="reel-tape-row">{reel_tags}{reel_tags}{reel_tags}{reel_tags}</div></div>
 </section>
 
 <!-- AIGC 代表作 -->
@@ -435,7 +438,7 @@ PAGE = f'''<!doctype html>
 </div>
 
 <script src="assets/i18n.js?v=14"></script>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/app.js?v=9"></script>
 </body>
 </html>
 '''
