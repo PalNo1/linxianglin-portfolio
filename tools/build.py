@@ -116,26 +116,25 @@ def case(num, code, typ, title, small, meta, paras, extra="", facts=None):
   </article>'''
 
 
-TOOLS_AI = "Seedance · Flux · Midjourney · 剪映"
-
 aigc_cases = "".join([
     case("01", "B4", "AIGC · 品牌定制商单 · 抖音 @铠甲勇士", "红米手机 × 铠甲勇士", "AI 商单 · 613w 播放 · 21.2w 点赞",
-         [("我负责", "创意、脚本、AI 分镜与镜头生成、剪辑包装"), ("类型", "IP 联名定制广告"), ("工具", TOOLS_AI)],
+         [("我负责", "创意、脚本、AI 分镜与镜头生成、剪辑包装"), ("类型", "IP 联名定制广告"), ("工具", "Seedance · 剪映")],
          ["把铠甲勇士的变身桥段和红米新机的卖点揉在一起：暗场里手机背面亮起铠甲图腾，绿光点亮机身，雨夜中铠甲战士现身，最后落版回到产品。产品特写和 IP 战斗场景都用 AI 生成。",
           "做 AI 产品广告最怕产品在镜头里变形。我先把手机外观、背部图腾和品牌字标做成固定参考，再按分镜逐镜生成、挑片和局部修补，保证 30 秒里产品始终是同一台手机。",
           "上线后在铠甲勇士官号拿到 613w 播放、21.2w 点赞。"],
          facts=[("613w", "播放"), ("21.2w", "点赞"), ("32s", "片长")]),
-    case("02", "B3", "AIGC · IP 热梗 · 抖音 @铠甲勇士", "月下 · 铠甲勇士", "AI 热梗短片 · 427w 播放",
-         [("我负责", "选题、分镜、AI 生成、剪辑"), ("片长", "10 秒 · 横屏"), ("工具", TOOLS_AI)],
+    case("02", "B3", "AIGC · IP 热梗 · 抖音 @铠甲勇士", "月下 · iPhone Duo", "AI 热梗短片 · 427w 播放",
+         [("我负责", "选题、分镜、AI 生成、剪辑"), ("片长", "10 秒 · 横屏"), ("工具", "Flux · 剪映")],
          ["10 秒的小片：一台折叠屏手机在星空里缓缓展开，屏幕里是满月和铠甲战士的剪影，战士一步踏出屏幕，最后定格在巨大的满月前。画面做成电影感横屏，粉丝截图就能当壁纸。",
           "时长短、记忆点集中，上线后拿到 427w 播放、32.6w 点赞、1.7w 评论。"],
          facts=[("427w", "播放"), ("32.6w", "点赞"), ("1.7w", "评论")]),
     case("03", "B1", "AIGC · IP 短片 · 抖音 @铠甲勇士", "铠甲勇士 AI 短片 · 乐队", "AI 短片 · 366w 播放",
-         [("我负责", "选题、脚本、分镜、生成与剪辑"), ("类型", "IP 官号短片"), ("工具", TOOLS_AI)],
-         ["铠甲勇士官号上的一支 AI 短片。从选题、脚本、分镜到生成和剪辑独立完成，上线后拿到 366w 播放。"],
+         [("我负责", "选题、脚本、分镜、生成与剪辑"), ("类型", "IP 官号短片"), ("工具", "Flux · Midjourney")],
+         ["铠甲勇士官号上的一支 AI 短片。从选题、脚本、分镜到生成和剪辑独立完成，上线后拿到 366w 播放。",
+          "真人和铠甲同框时很容易变形。我先用三视图把人物和铠甲的外观固定下来，再按统一的提示词规范逐镜生成，保证整支片子里人物和场景保持一致。"],
          facts=[("366w", "播放"), ("33s", "片长")]),
     case("04", "B6", "AIGC · AI 漫剧 · App 付费内容", "AI 漫剧 · 付费篇", "漫剧单集 · 上架 App 付费内容",
-         [("我负责", "剧本改编、角色设定、分镜、AI 出图与动态化、剪辑配音"), ("类型", "AI 漫剧 / 动态漫"), ("工具", TOOLS_AI)],
+         [("我负责", "剧本改编、角色设定、分镜、AI 出图与动态化、剪辑配音"), ("类型", "AI 漫剧 / 动态漫"), ("工具", "Seedance · Midjourney")],
          ["面向 App 付费栏目的 AI 漫剧：白发女主的人设、服装和五官要贯穿整集不跑偏，对话框和字幕按漫剧阅读节奏排版。",
           "这是我从「做 IP 短视频」走向「做 AI 漫剧导演」的作品，也是目前最想继续深入的方向：剧本拆镜、角色资产锁定、批量镜头把关和成片节奏都能独立跑通。"]),
 ])
@@ -267,7 +266,7 @@ PAGE = f'''<!doctype html>
   </ol>
   <p class="fine">常规档期：单条短视频 3–5 个工作日；AI 短片 7–10 个工作日；系列化项目按周迭代。</p>
   <div class="toolrows">
-    <div><span>AI 生成分镜画面</span><ul class="chips"><li>Seedance</li><li>Flux</li><li>Midjourney</li></ul></div>
+    <div><span>AI 生成分镜画面</span><ul class="chips"><li>Seedance</li><li>Flux</li><li>Midjourney</li><li>Claude</li></ul></div>
     <div><span>AI 生图 / 设计</span><ul class="chips"><li>DALL·E 3</li><li>Stable Diffusion</li><li>可灵</li><li>通义万相</li></ul></div>
     <div><span>选题 / 方案提效</span><ul class="chips"><li>WorkBuddy</li><li>千问办公</li><li>Cursor</li><li>GPT</li><li>DeepSeek</li><li>Codex</li></ul></div>
     <div><span>剪辑 / 视觉</span><ul class="chips"><li>剪映</li><li>Premiere</li><li>Photoshop</li><li>可画</li><li>稿定设计</li><li>Nuendo</li></ul></div>
@@ -304,7 +303,7 @@ PAGE = f'''<!doctype html>
     <div><b>1600W+</b><span>全网粉丝覆盖</span></div>
     <div><b>2 个</b><span>百万级头部账号</span></div>
     <div><b>4 大</b><span>主流平台官方阵地</span></div>
-    <div><b>5000W+</b><span>网易社媒年曝光（自然流）</span></div>
+    <div><b>5000W+</b><span>社媒年曝光（自然流）</span></div>
   </div>
 
   <div class="group-head" style="margin-top:80px"><h3>分平台数据表现</h3><p>自然流数据截图节选</p></div>
@@ -419,7 +418,7 @@ PAGE = f'''<!doctype html>
   <p class="lb-cap" id="lb-cap"></p>
 </div>
 
-<script src="assets/i18n.js?v=8"></script>
+<script src="assets/i18n.js?v=9"></script>
 <script src="assets/app.js?v=4"></script>
 </body>
 </html>
