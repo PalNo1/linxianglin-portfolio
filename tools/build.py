@@ -75,7 +75,7 @@ def vcard(code, group):
     short = {"C1": " short crop-top", "C5": " short crop-bottom"}.get(code, "")
     ex = " · 节选" if code in EXCERPT else ""
     return f'''<div class="vcard{land}{short}" data-lb="{group}" data-video="{hi}"{low_attr} data-cap="{e(t)} · {e(num)} {e(unit)}{ex}">
-  <div class="thumb"><img loading="lazy" src="img/v/{c}.jpg?v=5" alt="{e(t)}"><span class="dur">{dur(code)}{ex}</span><i class="pi"></i><b class="badge">{e(num)}<small>{e(unit)}</small></b></div>
+  <div class="thumb"><img loading="lazy" decoding="async" src="img/v/{c}.jpg?v=6" alt="{e(t)}"><span class="dur">{dur(code)}{ex}</span><i class="pi"></i><b class="badge">{e(num)}<small>{e(unit)}</small></b></div>
   <h4>{e(t)}</h4><p>{e(note)}</p>
 </div>'''
 
@@ -85,13 +85,14 @@ def vgrid(codes, group, cls=""):
     return f'<div class="{name}">\n' + "\n".join(vcard(c, group) for c in codes) + "\n</div>"
 
 
-def case_video(code, label="播放成片"):
+def case_video(code, label="播放成片", eager=False):
     c = code.lower()
     t = VIDEOS[code][0]
     hi, low = video_src(code)
     low_attr = ' data-low="{0}"'.format(low) if low else ""
+    load = "" if eager else ' loading="lazy"'
     return f'''<div class="video" style="--ar:{ar(code)}" data-video="{hi}"{low_attr}>
-          <button class="play" aria-label="播放{e(t)}"><img src="img/v/{c}.jpg?v=5" alt=""><span>{label}</span></button>
+          <button class="play" aria-label="播放{e(t)}"><img{load} decoding="async" src="img/v/{c}.jpg?v=6" alt=""><span>{label}</span></button>
         </div>'''
 
 
@@ -115,7 +116,7 @@ def case(num, code, typ, title, small, meta, paras, extra="", facts=None):
   <article class="case" data-num="{num}">
     <div class="wrap">
       <div class="case-body{wide}">
-        {case_video(code)}
+        {case_video(code, eager=(num == "01"))}
         <div class="case-copy">
           <p class="case-type">{e(typ)}</p>
           <h3>{e(title)}<small>{e(small)}</small></h3>
@@ -431,7 +432,7 @@ PAGE = f'''<!doctype html>
 </div>
 
 <script src="assets/i18n.js?v=12"></script>
-<script src="assets/app.js?v=5"></script>
+<script src="assets/app.js?v=6"></script>
 </body>
 </html>
 '''

@@ -96,7 +96,9 @@
 
   /* ---------- 案例里的视频：点了才加载 ---------- */
   $$('.video[data-video]').forEach((box) => $('.play', box).addEventListener('click', () => {
-    box.replaceChildren(mountPlayer(box.dataset.low || '', box.dataset.video, ''));
+    const img = $('img', box);
+    const poster = img ? (img.currentSrc || img.src) : '';
+    box.replaceChildren(mountPlayer(box.dataset.low || '', box.dataset.video, poster));
   }));
 
   // 高于 720P 的片子默认播 720P，右上角可切回原画。切换时停在原来的进度。
@@ -110,7 +112,12 @@
     wrap.className = 'player';
     const v = document.createElement('video');
     const useLow = !!low;
-    Object.assign(v, { src: useLow ? low : hd, poster: poster || '', controls: true, autoplay: true, playsInline: true });
+    v.poster = poster || '';
+    v.preload = 'auto';
+    v.controls = true;
+    v.autoplay = true;
+    v.playsInline = true;
+    v.src = useLow ? low : hd;
     wrap.append(v);
     if (!useLow) return wrap;
     const sel = document.createElement('div');
