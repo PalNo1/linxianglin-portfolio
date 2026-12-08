@@ -48,6 +48,7 @@
     show(); $('#lb-x').focus();
   }
   function closeLB() {
+    $$('video', stage).forEach((v) => { v.pause(); v.removeAttribute('src'); v.load(); });
     lb.hidden = true; stage.replaceChildren(); document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
@@ -101,11 +102,11 @@
     box.replaceChildren(mountPlayer(box.dataset.low || '', box.dataset.video, poster));
   }));
 
-  // 高于 720P 的片子默认播 720P，右上角可切回原画。切换时停在原来的进度。
+  // 默认播 480P，右下角可切回原画。切换时停在原来的进度。
   function qText(q) {
     const en = document.documentElement.lang === 'en';
     if (q === 'hd') return { label: en ? 'Original' : '原画', aria: en ? 'Original quality' : '原画质' };
-    return { label: '720P', aria: en ? '720p' : '720P' };
+    return { label: '480P', aria: en ? '480p' : '480P' };
   }
   function mountPlayer(low, hd, poster) {
     const wrap = document.createElement('div');
@@ -113,7 +114,7 @@
     const v = document.createElement('video');
     const useLow = !!low;
     v.poster = poster || '';
-    v.preload = 'auto';
+    v.preload = 'metadata';
     v.controls = true;
     v.autoplay = true;
     v.playsInline = true;

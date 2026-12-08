@@ -61,8 +61,9 @@ def dur(code):
 def video_src(code):
     c = code.lower()
     hi = "media/{0}.mp4?v=3".format(c)
-    if min(MEDIA[code]["w"], MEDIA[code]["h"]) > 720:
-        return hi, "media/720/{0}.mp4?v=1".format(c)
+    low_file = os.path.join(ROOT, "media", "480", "{0}.mp4".format(c))
+    if os.path.exists(low_file):
+        return hi, "media/480/{0}.mp4?v=1".format(c)
     return hi, ""
 
 
@@ -483,7 +484,7 @@ PAGE = f'''<!doctype html>
 </div>
 
 <script src="assets/i18n.js?v=16"></script>
-<script src="assets/app.js?v=10"></script>
+<script src="assets/app.js?v=11"></script>
 </body>
 </html>
 '''
