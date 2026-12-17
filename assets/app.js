@@ -448,7 +448,7 @@
       acceptNode(n) {
         if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         const p = n.parentElement;
-        if (!p || p.closest('#lang, .logo, .qsel, script, style')) return NodeFilter.FILTER_REJECT;
+        if (!p || p.closest('#lang, .logo, .qsel, .beian, script, style')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       },
     });

@@ -326,8 +326,9 @@ html[lang="en"] .timeline ul li { white-space: normal; }
 .copy { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 3px 14px; font-size: 13px; cursor: pointer; color: var(--ink-2); font-family: inherit; }
 .copy:hover { border-color: var(--ink); color: var(--ink); }
 .foot { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 13px; color: var(--muted); }
-.foot .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.foot .wrap { display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; align-items: center; }
 .foot a { color: var(--ink-2); }
+.foot .beian { margin: 0; }
 
 /* 大图 / 视频弹层 */
 .lb { position: fixed; inset: 0; z-index: 100; background: rgba(12, 10, 12, .94); display: grid; place-items: center; }

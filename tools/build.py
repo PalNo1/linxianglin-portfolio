@@ -224,7 +224,7 @@ PAGE = f'''<!doctype html>
 <meta property="og:description" content="AI 短片 · AI 漫剧 · 品牌商单 · IP 账号矩阵。单条最高播放 8800W+，全网粉丝覆盖 1600W+。">
 <meta property="og:image" content="img/ai-3.jpg">
 <meta name="theme-color" content="#F8F5F1">
-<link rel="stylesheet" href="assets/site.css?v=26">
+<link rel="stylesheet" href="assets/site.css?v=27">
 </head>
 <body>
 
@@ -471,6 +471,7 @@ PAGE = f'''<!doctype html>
 <footer class="foot">
   <div class="wrap">
     <p>© 2026 林向林 · 更新于 {UPDATED}。作品仅供展示，未经授权请勿转载或二次使用。</p>
+    <p class="beian"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026209607号-1</a></p>
     <a href="#top">回到顶部</a>
   </div>
 </footer>
@@ -484,7 +485,7 @@ PAGE = f'''<!doctype html>
 </div>
 
 <script src="assets/i18n.js?v=16"></script>
-<script src="assets/app.js?v=11"></script>
+<script src="assets/app.js?v=12"></script>
 </body>
 </html>
 '''
